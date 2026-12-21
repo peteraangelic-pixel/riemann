@@ -63,13 +63,19 @@ jobs:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         run: |
-          set -o pipefail
           cd connectx
-          kaggle --version | tee ../submit.log
-          echo "--- auth probe (list submissions) ---" | tee -a ../submit.log
-          kaggle competitions submissions -c connectx 2>&1 | head -5 | tee -a ../submit.log
-          echo "--- submit ---" | tee -a ../submit.log
-          python submit.py --message "${{ inputs.message || 'alpha-beta + exact endgame (Arena auto-submit)' }}" 2>&1 | tee -a ../submit.log
+          {
+            echo "--- tool versions ---"
+            kaggle --version
+            python -m kaggle --version
+            pip show kaggle 2>/dev/null | head -4
+            echo "--- auth probe (list submissions) ---"
+            kaggle competitions submissions -c connectx | head -5
+          } > ../submit.log 2>&1 || true
+          rc=0
+          python submit.py --message "${{ inputs.message || 'alpha-beta + exact endgame (Arena auto-submit)' }}" >> ../submit.log 2>&1 || rc=$?
+          cat ../submit.log
+          exit $rc
       - name: Show recent submissions
         if: steps.creds.outputs.has == 'true'
         continue-on-error: true
