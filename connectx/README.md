@@ -87,17 +87,26 @@ make solver                          # builds ./solver_bin
 
 ## Submitting
 
-Kaggle needs an API token (kaggle.com → Settings → *Create New Token*):
+The agent submits itself through GitHub Actions, the same way as the
+Pokemon/Gemma competition workflows in this account: the workflow writes
+the repository secret to `~/.kaggle/access_token` (or `kaggle.json`) and
+runs `submit.py`. It needs either secret, most simply
+**`KAGGLE_API_TOKEN`** (kaggle.com -> Settings -> *Create New Token*;
+add it under this repository's Settings -> Secrets and variables ->
+Actions), with `KAGGLE_USERNAME` + `KAGGLE_KEY` as the legacy fallback.
+
+Trigger a submission by pushing a change to `connectx/submission.py` or
+`connectx/submit.trigger` (touch that file to re-submit the same agent),
+or manually via Actions -> *connectx-submit* -> Run workflow. Without the
+secrets the workflow still runs the tests and finishes green, noting that
+the submission was skipped.
+
+Locally, with credentials in the environment:
 
 ```bash
-export KAGGLE_USERNAME=... KAGGLE_KEY=...
-python submit.py --message "alpha-beta v1"
+export KAGGLE_API_TOKEN=...
+python submit.py --message "alpha-beta + exact endgame"
 ```
-
-or upload `submission.py` by hand on the competition page. There is also
-`.github/workflows/kaggle-connectx.yml`, which runs the tests and submits on
-every push to `connectx/submission.py` when the repository has the
-`KAGGLE_USERNAME` / `KAGGLE_KEY` secrets.
 
 ## Notes / next steps
 

@@ -1,8 +1,11 @@
 name: connectx-submit
 
 # Submits connectx/submission.py to the Kaggle ConnectX competition.
-# Needs repository secrets KAGGLE_USERNAME and KAGGLE_KEY
-# (kaggle.com -> Settings -> Create New Token).
+# Same pattern as the Pokemon/Gemma kaggle_submit workflows in this account:
+# repository secrets KAGGLE_API_TOKEN (preferred) or KAGGLE_USERNAME+KAGGLE_KEY
+# (kaggle.com -> Settings -> Create New Token) are written to ~/.kaggle and
+# `python submit.py` sends the file. Trigger by pushing a change to
+# connectx/submission.py or connectx/submit.trigger, or via workflow_dispatch.
 on:
   workflow_dispatch:
     inputs:
@@ -12,7 +15,7 @@ on:
         default: "alpha-beta threat search"
   push:
     branches: ["arena/807fd04b-riemann"]
-    paths: ["connectx/submission.py"]
+    paths: ["connectx/submission.py", "connectx/submit.trigger"]
 
 jobs:
   submit:
@@ -28,21 +31,35 @@ jobs:
         run: cd connectx && python test_agent.py
       - name: Build standalone submission
         run: cd connectx && python make_submission.py
-      - name: Check Kaggle secrets
+      - name: Configure Kaggle credentials
         id: creds
         env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         run: |
-          if [ -n "$KAGGLE_USERNAME" ] && [ -n "$KAGGLE_KEY" ]; then
+          mkdir -p ~/.kaggle
+          if [ -n "$KAGGLE_API_TOKEN" ]; then
+            printf '%s' "$KAGGLE_API_TOKEN" | tr -d '[:space:]' > ~/.kaggle/access_token
+            chmod 600 ~/.kaggle/access_token
             echo "has=true" >> "$GITHUB_OUTPUT"
+            echo "Using KAGGLE_API_TOKEN repository secret"
+          elif [ -n "$KAGGLE_USERNAME" ] && [ -n "$KAGGLE_KEY" ]; then
+            printf '{"username":"%s","key":"%s"}' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json
+            chmod 600 ~/.kaggle/kaggle.json
+            echo "has=true" >> "$GITHUB_OUTPUT"
+            echo "Using KAGGLE_USERNAME/KAGGLE_KEY repository secrets"
           else
             echo "has=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::KAGGLE_USERNAME/KAGGLE_KEY secrets not set - skipping submission (tests above still ran)."
+            echo "::notice::No Kaggle secrets in this repository (looked for KAGGLE_API_TOKEN, KAGGLE_USERNAME+KAGGLE_KEY) - skipping submission (tests above still ran)."
           fi
       - name: Submit
         if: steps.creds.outputs.has == 'true'
         env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
-        run: cd connectx && python submit.py --message "${{ inputs.message || 'alpha-beta threat search' }}"
+        run: cd connectx && python submit.py --message "${{ inputs.message || 'alpha-beta + exact endgame (Arena auto-submit)' }}"
+      - name: Show recent submissions
+        if: steps.creds.outputs.has == 'true'
+        run: kaggle competitions submissions -c connectx 2>&1 | head -8
