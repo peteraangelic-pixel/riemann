@@ -1,5 +1,8 @@
 name: connectx-submit
 
+permissions:
+  contents: write
+
 # Submits connectx/submission.py to the Kaggle ConnectX competition.
 # Same pattern as the Pokemon/Gemma kaggle_submit workflows in this account:
 # repository secrets KAGGLE_API_TOKEN (preferred) or KAGGLE_USERNAME+KAGGLE_KEY
@@ -63,9 +66,12 @@ jobs:
           set -o pipefail
           cd connectx
           kaggle --version | tee ../submit.log
+          echo "--- auth probe (list submissions) ---" | tee -a ../submit.log
+          kaggle competitions submissions -c connectx 2>&1 | head -5 | tee -a ../submit.log
+          echo "--- submit ---" | tee -a ../submit.log
           python submit.py --message "${{ inputs.message || 'alpha-beta + exact endgame (Arena auto-submit)' }}" 2>&1 | tee -a ../submit.log
       - name: Show recent submissions
-        if: steps.creds.outputs.has == 'true' && steps.creds.outputs.has == 'true'
+        if: steps.creds.outputs.has == 'true'
         continue-on-error: true
         run: kaggle competitions submissions -c connectx 2>&1 | head -8 | tee -a submit.log
       - name: Commit submit log (always, even on failure)
