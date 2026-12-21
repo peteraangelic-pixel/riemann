@@ -42,6 +42,18 @@ jobs:
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         run: |
           mkdir -p ~/.kaggle
+          # Diagnostics about credential *shape* only (never values):
+          # which secret exists, token prefix class and coarse length bucket.
+          {
+            echo "--- credential shape (no values) ---"
+            if [ -n "$KAGGLE_API_TOKEN" ]; then
+              echo "KAGGLE_API_TOKEN secret: present"
+              case "$KAGGLE_API_TOKEN" in KGAT_*) echo "token prefix: KGAT_ (new format)";; *) echo "token prefix: other";; esac
+              L=${#KAGGLE_API_TOKEN}; if [ "$L" -lt 10 ]; then echo "token length bucket: <10"; elif [ "$L" -lt 40 ]; then echo "token length bucket: 10-39"; else echo "token length bucket: >=40"; fi
+            else echo "KAGGLE_API_TOKEN secret: absent"; fi
+            if [ -n "$KAGGLE_USERNAME" ]; then echo "KAGGLE_USERNAME secret: present"; else echo "KAGGLE_USERNAME secret: absent"; fi
+            if [ -n "$KAGGLE_KEY" ]; then echo "KAGGLE_KEY secret: present"; else echo "KAGGLE_KEY secret: absent"; fi
+          } > creds_info.txt 2>&1 || true
           if [ -n "$KAGGLE_API_TOKEN" ]; then
             printf '%s' "$KAGGLE_API_TOKEN" | tr -d '[:space:]' > ~/.kaggle/access_token
             chmod 600 ~/.kaggle/access_token
@@ -65,6 +77,9 @@ jobs:
         run: |
           cd connectx
           {
+            cat ../creds_info.txt 2>/dev/null || true
+            if [ -f ~/.kaggle/access_token ]; then echo "access_token file: present"; else echo "access_token file: absent"; fi
+            if [ -f ~/.kaggle/kaggle.json ]; then echo "kaggle.json file: present"; else echo "kaggle.json file: absent"; fi
             echo "--- tool versions ---"
             kaggle --version
             python -m kaggle --version

@@ -4,3 +4,4 @@ Auto-submit trigger update: added submit-log commit-back (Pokemon pattern) so fa
 Retry: contents:write permission so submit log can be committed back; auth probe added before submit.
 Retry: resilient submit step - probes cannot abort, all stderr captured to submit.log.
 Retry: install six explicitly - kaggle-cli 2.2.5 crashes importing it (ModuleNotFoundError).
+Retry: credential-shape diagnostics (type/prefix/length bucket only) to see why auth fails.
