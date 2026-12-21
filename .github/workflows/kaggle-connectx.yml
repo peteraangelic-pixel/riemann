@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install tooling
-        run: pip install kaggle kaggle-environments
+        run: pip install kaggle kaggle-environments six
       - name: Unit tests
         run: cd connectx && python test_agent.py
       - name: Build standalone submission
