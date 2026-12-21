@@ -1,3 +1,11 @@
+--- credential shape (no values) ---
+KAGGLE_API_TOKEN secret: present
+token prefix: KGAT_ (new format)
+token length bucket: 10-39
+KAGGLE_USERNAME secret: absent
+KAGGLE_KEY secret: absent
+access_token file: present
+kaggle.json file: absent
 --- tool versions ---
 Kaggle CLI 2.2.5
 Kaggle CLI 2.2.5
