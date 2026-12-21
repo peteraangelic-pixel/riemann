@@ -59,7 +59,24 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
-        run: cd connectx && python submit.py --message "${{ inputs.message || 'alpha-beta + exact endgame (Arena auto-submit)' }}"
+        run: |
+          set -o pipefail
+          cd connectx
+          kaggle --version | tee ../submit.log
+          python submit.py --message "${{ inputs.message || 'alpha-beta + exact endgame (Arena auto-submit)' }}" 2>&1 | tee -a ../submit.log
       - name: Show recent submissions
-        if: steps.creds.outputs.has == 'true'
-        run: kaggle competitions submissions -c connectx 2>&1 | head -8
+        if: steps.creds.outputs.has == 'true' && steps.creds.outputs.has == 'true'
+        continue-on-error: true
+        run: kaggle competitions submissions -c connectx 2>&1 | head -8 | tee -a submit.log
+      - name: Commit submit log (always, even on failure)
+        if: always()
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && break || sleep $((i*10)); done
+          mkdir -p connectx/submit_logs
+          cp -f submit.log connectx/submit_logs/latest.log 2>/dev/null || true
+          git add -f connectx/submit_logs/latest.log 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no log"; else git commit -m "submit log [skip ci]"; for i in 1 2 3; do git push origin "HEAD:${GITHUB_REF_NAME}" && break || { sleep $((i*5)); git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true; }; done; fi
+          cat connectx/submit_logs/latest.log 2>/dev/null || true
