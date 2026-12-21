@@ -1,0 +1,3 @@
+__pycache__/
+solver_bin
+*.o

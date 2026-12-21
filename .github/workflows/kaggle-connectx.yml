@@ -1,0 +1,48 @@
+name: connectx-submit
+
+# Submits connectx/submission.py to the Kaggle ConnectX competition.
+# Needs repository secrets KAGGLE_USERNAME and KAGGLE_KEY
+# (kaggle.com -> Settings -> Create New Token).
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: "submission description"
+        required: false
+        default: "alpha-beta threat search"
+  push:
+    branches: ["arena/807fd04b-riemann"]
+    paths: ["connectx/submission.py"]
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install tooling
+        run: pip install kaggle kaggle-environments
+      - name: Unit tests
+        run: cd connectx && python test_agent.py
+      - name: Build standalone submission
+        run: cd connectx && python make_submission.py
+      - name: Check Kaggle secrets
+        id: creds
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          if [ -n "$KAGGLE_USERNAME" ] && [ -n "$KAGGLE_KEY" ]; then
+            echo "has=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::KAGGLE_USERNAME/KAGGLE_KEY secrets not set - skipping submission (tests above still ran)."
+          fi
+      - name: Submit
+        if: steps.creds.outputs.has == 'true'
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: cd connectx && python submit.py --message "${{ inputs.message || 'alpha-beta threat search' }}"
