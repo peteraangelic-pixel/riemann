@@ -1,5 +1,7 @@
 {
   "x_articles": 0,
   "playwright": "OK",
-  "video": "FAIL [Errno 2] No such file or directory: 'ffmpeg'"
+  "ffmpeg_rc": 0,
+  "frames": 13,
+  "transcript": "FAIL open() got an unexpected keyword argument 'metadata_errors'"
 }
