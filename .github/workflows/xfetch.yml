@@ -70,6 +70,11 @@ jobs:
           echo "END $(date -u)" >> run5a.log
           ls -la out5 out6 >> run5a.log 2>&1 || true
 
+      - name: Runda 6 - xp0.dev (strona autora z danymi benchmarku)
+        run: |
+          cd x86cpu/xfetch
+          python fetch6.py > run6.log 2>&1 || echo "fetch6 rc=$?" >> run6.log
+
       - name: Podsumowanie do logu
         run: |
           cd x86cpu/xfetch/out 2>/dev/null || exit 0
