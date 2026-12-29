@@ -80,6 +80,11 @@ jobs:
           cd x86cpu/xfetch
           python fetch7.py > run7.log 2>&1 || echo "fetch7 rc=$?" >> run7.log
 
+      - name: Runda 8 - xp0.dev internal/electronics (index, taski chip, zipy)
+        run: |
+          cd x86cpu/xfetch
+          python fetch8.py > run8.log 2>&1 || echo "fetch8 rc=$?" >> run8.log
+
       - name: Podsumowanie do logu
         run: |
           cd x86cpu/xfetch/out 2>/dev/null || exit 0
@@ -92,10 +97,11 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add x86cpu/xfetch/out x86cpu/xfetch/out2 x86cpu/xfetch/out3 x86cpu/xfetch/out4 x86cpu/xfetch/out5 x86cpu/xfetch/out6 x86cpu/xfetch/out7 x86cpu/xfetch/out8 x86cpu/xfetch/*.log 2>/dev/null || true
+          git add x86cpu/xfetch/out x86cpu/xfetch/out2 x86cpu/xfetch/out3 x86cpu/xfetch/out4 x86cpu/xfetch/out5 x86cpu/xfetch/out6 x86cpu/xfetch/out7 x86cpu/xfetch/out8 x86cpu/xfetch/out9 x86cpu/xfetch/*.log 2>/dev/null || true
           # surowe wideo zostaje poza gitem (artefakt binarny); klatki i tekst tak
           git reset -q x86cpu/xfetch/out2/40_video_720p.mp4 x86cpu/xfetch/out3/70_video_720p.mp4 2>/dev/null || true
           printf 'x86cpu/xfetch/out2/40_video_720p.mp4\nx86cpu/xfetch/out3/70_video_720p.mp4\n' >> .gitignore
+          printf 'x86cpu/xfetch/out9/*.zip\n' >> .gitignore
           git add .gitignore
           git commit -m "xfetch: wyniki pobierania posta X (komentarze, wideo-klatki, transkrypcja) [skip ci]" || echo "nic do commita"
           git push origin HEAD:arena/030d5856-riemann
