@@ -1,0 +1,25 @@
+[ok] https://xp0.dev/assets/main-dJLjky3n.js -> 1094983 B
+chunks: ['battery-Du1zLDRZ.js', 'device-CLWSnETV.js', 'response-CXS7QgD4.js', 'wifi-xVVdmt1E.js']
+[ok] https://xp0.dev/assets/battery-Du1zLDRZ.js -> 38617 B
+[ok] https://xp0.dev/assets/device-CLWSnETV.js -> 43271 B
+[ok] https://xp0.dev/assets/response-CXS7QgD4.js -> 38056 B
+[ok] https://xp0.dev/assets/wifi-xVVdmt1E.js -> 29943 B
+endpoints: ['/electronics', '/electronics/', '/electronics/tasks/${a.id}/', '/gotchi/tasks', '/gotchi/tasks/${M.id}', '/gotchi/tasks/${n.id}', '/gotchi/tasks/${t.id}', '/gotchi/trajectories', '/gotchi/trajectories?task=${n}', '/gotchi/trajectories?task=${s.id}', '/internal/electronics', '/internal/electronics/', '/media/tasks/battery.jpg', '/media/tasks/battery.mp4', '/media/tasks/device.jpg', '/media/tasks/device.mp4', '/media/tasks/response.jpg', '/media/tasks/response.mp4']
+[ok] https://xp0.dev/electronics -> 1634 B
+[ok] https://xp0.dev/electronics/ -> 1634 B
+[ok] https://xp0.dev/electronics/tasks/${a.id}/ -> 1624 B
+[ok] https://xp0.dev/gotchi/tasks -> 1624 B
+[ok] https://xp0.dev/gotchi/tasks/${M.id} -> 1624 B
+[ok] https://xp0.dev/gotchi/tasks/${n.id} -> 1624 B
+[ok] https://xp0.dev/gotchi/tasks/${t.id} -> 1624 B
+[ok] https://xp0.dev/gotchi/trajectories -> 1624 B
+[ok] https://xp0.dev/gotchi/trajectories?task=${n} -> 1624 B
+[ok] https://xp0.dev/gotchi/trajectories?task=${s.id} -> 1624 B
+[err] https://xp0.dev/internal/electronics: HTTP Error 403: Forbidden
+[err] https://xp0.dev/internal/electronics/: HTTP Error 403: Forbidden
+[ok] https://xp0.dev/media/tasks/battery.jpg -> 127641 B
+[ok] https://xp0.dev/media/tasks/battery.mp4 -> 4305763 B
+[ok] https://xp0.dev/media/tasks/device.jpg -> 38893 B
+[ok] https://xp0.dev/media/tasks/device.mp4 -> 3986249 B
+[ok] https://xp0.dev/media/tasks/response.jpg -> 95897 B
+[ok] https://xp0.dev/media/tasks/response.mp4 -> 3520345 B

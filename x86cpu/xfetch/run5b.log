@@ -1,4 +1,4 @@
-[ok] https://x-com.translate.goog/naumov_0/status/2137308001497186517?_x_tr_sl=en&_x_tr_tl=pl&_x_tr_hl=en -> 167316 B
+[ok] https://x-com.translate.goog/naumov_0/status/2137308001497186517?_x_tr_sl=en&_x_tr_tl=pl&_x_tr_hl=en -> 167329 B
 [err] https://x-com.translate.goog/naumov_0/status/2137308001497186517/with_replies?_x_tr_sl=en&_x_tr_tl=p: HTTP Error 404: Not Found
 [err] https://nitter.private.coffee/naumov_0/status/2137308001497186517: HTTP Error 429: Too Many Requests
 [err] https://nitter.dark.engineer/naumov_0/status/2137308001497186517: <urlopen error [Errno -2] Name or service not known>
@@ -22,9 +22,9 @@
 [err] https://nitter.sneed.cafe/naumov_0/status/2137308001497186517: <urlopen error [Errno -2] Name or service not known>
 [err] https://nitter.privacydev.net/naumov_0/status/2137308001497186517: <urlopen error [Errno 111] Connection refused>
 nitter_ok: []
-[ok] https://www.bing.com/search?q=site%3Ax.com+%222137308001497186517%22&count=50 -> 119872 B
-[ok] https://html.duckduckgo.com/html/?q=site%3Atwitter.com+naumov_0+%22processor%22 -> 15293 B
-[ok] https://www.bing.com/search?q=%22naumov_0%22+processor+%22CVA6%22+OR+%22Astra%22+OR+%22Opus%22 -> 120234 B
+[ok] https://www.bing.com/search?q=site%3Ax.com+%222137308001497186517%22&count=50 -> 117701 B
+[ok] https://html.duckduckgo.com/html/?q=site%3Atwitter.com+naumov_0+%22processor%22 -> 15281 B
+[ok] https://www.bing.com/search?q=%22naumov_0%22+processor+%22CVA6%22+OR+%22Astra%22+OR+%22Opus%22 -> 119866 B
 [err] https://rsshub.app/twitter/status/2137308001497186517: HTTP Error 404: Not Found
 [err] https://rsshub.rssforever.com/twitter/status/2137308001497186517: HTTP Error 503: Service Unavailable
 [err] https://rsshub.ktachibana.party/twitter/status/2137308001497186517: HTTP Error 404: Not Found
