@@ -180,10 +180,27 @@ Koherencja: MESI, directory, snoop filter, CCX (8 rdzeni, 2× CCX).
 - [ ] Dodać testy: Fibonacci, memcpy, sortowanie, CRC32.
 - [ ] Dodać CI: `python3 emu/test_emu.py` + Verilator lint.
 
-## 12. Uwagi o zakresie
+## 12. Wnioski z posta naumov_0 (x.com/2137308001497186517, zebrane przez xfetch — patrz `xfetch/X_POST.md`)
+
+Post porównuje modele projektujące 64-bitowy procesor "od zera" na benchmarku
+xp0.dev `rv64-core-v1` (uwaga: benchmark to **RV64/RISC-V z referencją CVA6**,
+nie x86 — nasz projekt x86-64 idzie dalej, ale wnioski metodologiczne są wspólne):
+
+- Astra (43 min, $8.78): prosty rdzeń 1 IPC @ 445 MHz, 38% area, **1215/1215 testów** — wygrywa "passuje wszystko".
+- Opus (24 h, $96.67): 3 IPC @ 928 MHz, 94% area, **6.1× CVA6**, ale 1213/1215 — dwa programy nie kończą się przy przerwaniach co ~60 cykli.
+- Autor: "I'd take the Opus chip… If you need a small processor that just works, take Astra's"; grader rygorystyczny: **Astra zalicza, Opus nie**.
+- Benchmark: gates G1 build / G2 wyniki vs symulator referencyjny / G3 layout+DRC+timing;
+  kryteria R1 speed (cykle × MHz layoutu, ≥80% referencji), R2 FP, R3 VM, **R4 przerwania/wyjątki**, R5 kolejność pamięci, R6 wolna pamięć.
+- "Only the simplest processor passes. The other three are fast enough, but each fails in a rare case."
+
+**Co to zmienia w tym projekcie:**
+1. R4 (przerwania/wyjątki), R3 (paging), R6 (wolna pamięć), R5 (memory ordering) traktujemy jako **first-class** — to one są przyczyną porażek szybkich projektów. W §2.3/§2.4 i LSQ Fazy 2 są już priorytetem.
+2. Walidacja = hidden testy vs emulator referencyjny (§10: `test_emu.py` + fuzzing vs QEMU) — jak G2.
+3. Prędkość liczymy jako cykle × MHz z finalnego layoutu — uzasadnia Fazę 3 (zamknięcie timingowe, budżet area).
+4. Cel "dobry procesor" = szybki **i** poprawny → Faza 2 (OoO) musi iść w parze z testami przerwań/pagingu, nie tylko wydajnością.
+
+## 13. Uwagi o zakresie
 
 Pełny x86-64 to nie „jeden plik". Intel SDM Vol. 1–4 to ~3000 stron.
 Ten dokument + emulator + RTL to **Faza 1** — działający fundament,
-na którym można budować Fazę 2 (OoO) i Fazę 3 (krzem). Jeśli link z X
-zawiera konkretne wymagania (np. „bez OoO", „tylko 1 rdzeń", „RISC-V-like"),
-wklej je — specyfikacja zostanie dostosowana.
+na którym można budować Fazę 2 (OoO) i Fazę 3 (krzem).
