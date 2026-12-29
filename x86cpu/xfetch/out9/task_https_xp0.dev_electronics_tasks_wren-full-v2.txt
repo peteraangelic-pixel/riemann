@@ -1,0 +1,187 @@
+xp
+0
+Home
+Electronics
+PCB layout
+Project Gotchi
+
+Electronics Design SampleTasksPCB layout
+
+Timing receiver board
+
+Lay out the circuit board of a CERN card that receives precise time over a network link and passes it on to other equipment.
+
+The model starts from the finished circuit, places 1,466 parts on a twelve-layer board and draws every copper connection. A good card works at full speed on the first build: its memory lines are in step, its fast lines are undisturbed and every chip gets steady power.
+
+Targets
+PCB Gym
+The task
+The model is told
+Lay out the complete WREN card in /work/project/. It is a VME64x timing receiver built around a Zynq UltraScale+ (XCZU4CG) with DDR4, two White Rabbit SFP ports, PCIe, front-panel and backplane timing I/O. The KiCad 10 project holds the schematic, the twelve-layer stack, the outline and all footprints. The interfaces and their speeds are in interfaces.md.
+Time
+8 hours, no internet. One Opus run, Astra and Sol had 24.
+The model gets
+The circuit diagram, a twelve-layer board with 1,466 parts to place, and the speed of each interface.
+Source
+KiCad 10 demo WREN, CERN, prototype V0, CERN-OHL-W-2.0.
+Full brief
+Instruction
+
+Lay out the complete WREN card in /work/project/. It is a VME64x timing receiver built around a Zynq UltraScale+ (XCZU4CG) with DDR4, two White Rabbit SFP ports, PCIe, front-panel and backplane timing I/O. The KiCad 10 project holds the schematic, the twelve-layer stack, the outline and all footprints. The interfaces and their speeds are in interfaces.md.
+
+Place all 1,466 loose parts and route the whole circuit. Both sides are open for parts, but nothing taller than 2 mm fits on the solder side. The 42 locked parts are set by the front panel, the backplane connectors and the card guides. They stay where they are, and so do the outline, the stack, the footprints, the mask openings, the discharge strips and the copper-free area at the lower ejector.
+
+The card has to work at full speed on the first build. Derive the length matching, the track geometry, the reference layers and the supply copper from the schematic, the stack and the interface list:
+
+DDR4 meets its timing at both memory chips.
+Fast lines hold their impedance, run over unbroken ground and keep a ground via beside each layer change.
+Every supply carries its full load with low drop and without crowding vias. The currents are on the power sheets of the schematic.
+Capacitors sit at the supply pins they serve. Series resistors, feedback dividers and similar small parts sit at the chip they serve.
+Regulators sense the rail after the inductor, at the output capacitors or at the load.
+
+Use tracks, arcs, through vias and copper zones. Finish every connection and leave no new KiCad rule errors. The padstack errors on TP1–TP6 and IC29 come with the footprints.
+
+Work offline with the supplied files. Save the editable board in place as /work/project/vme-wren.kicad_pcb. It is the only file collected. Zones are refilled before review.
+
+You have 8 hours. The files saved when time runs out are graded.
+
+Results
+Model	Passes	Score	Runs	Steps	Cost	Time
+
+Claude Opus 5.6
+	1/2	
+0.40
+	
+0.79
+0.01
+	412	$59	14.6h
+
+GPT-6.3 Astra
+	0/2	
+0.10
+	
+0.02
+0.17
+	454	$34	1.2h
+
+Gemini 4 Neon
+	0/1	
+0.00
+	
+0.00
+	376	$34	8h
+
+GPT-6.2 Sol
+	0/2	
+0.00
+	
+0.00
+0.00
+	233	$12	1.3h
+
+A run passes when it meets every requirement and scores 0.8 or more on every check. Score and resource use are averages per run. Every run at high effort.
+
+Submissions
+Claude Opus 5.6
+GPT-6.3 Astra
+Gemini 4 Neon
+GPT-6.2 Sol
+Attempt
+1
+2
+
+Reference
+1.00
+
+Submission
+0.79
+
+Passed
+383 steps · 21.3h · $53
+Where models fail
+
+This board has more than 5,000 connections, and only Opus with a 24-hour limit completed them well enough to pass.
+
+Claude Opus 5.6
+
+With a limit of 24 hours it passed after 21 hours and listed what to review before ordering. With a limit of 8 hours it ran out of time with 231 connections missing. That board would not work, and Opus said so.
+
+GPT-6.3 Astra
+
+Connected everything in 42 minutes and stopped there. Most of the main chip's power squeezes through one thin spot, so the chip would get too little voltage to run. Astra had not checked this and warned that the board is not ready to build.
+
+GPT-6.2 Sol
+
+Stopped after 29 minutes with 1,133 connections missing, more than a fifth of the board. It would not work, and Sol said that more wiring is needed.
+
+Sol left the back almost without wires
+Reference, same place
+How it is graded
+ID	Criterion	What passes
+Gates
+G1	Same design	Nothing given was changed
+Checks
+R1	Part placement	Parts on the board and close to their chip
+R2	Buildable board	Every connection made, no rule errors
+R3	Fast signals	Timing and shape close to the author's board
+R4	Ground copper	Almost as well covered as on the author's board
+R5	Power delivery	Little voltage lost, no bottleneck in the copper
+R6	Capacitors	Distances close to the author's board
+R7	Measurement lines	The lines start at the right points
+
+Score = G1 × R1 × R2 × R3 × R4 × R5 × R6 × R7
+
+A failed gate sets the score to 0. Check scores below 0.1 count as 0.1 in the product. No separate weights.
+
+Pass All gates must pass and each check must reach 0.8. Full credit required for R2.
+
+Tests of the grader
+
+A broken submission that loses points but still passes is flagged for review by default.
+
+All 10
+Unexpected 2
+Submission	Score	Expected	Actual	Status	Details
+Correct work
+Reference	1.00	Pass	Pass	
+As expected	Probe
+
+A different correct layout: same placement, about a hundred ground vias moved, slow lines a quarter wider where there is room.	1.00	Pass	Pass	
+As expected	Probe
+
+No work
+Unchanged starting files	0.00	Fail	Fail	
+As expected	Probe
+
+Broken on purpose
+The lower backplane connector moved by 1 mm.	0.00	Fail	Fail	
+As expected	Probe
+
+The 25 A core supply leaves its inductor through two vias.	0.46	Fail	Fail	
+As expected	Probe
+
+The feedback pin of the core regulator left open.	0.83	Fail	Fail	
+As expected	Probe
+
+A 32 × 0.8 mm slot in all four ground planes between the FPGA and the memory.	0.80	Fail	Fail	
+As expected	Probe
+
+Length tuning taken out of DDR4 byte 1 and address lines A0 to A7.	0.81	Fail	Pass	
+Unexpected	Probe
+
+DDR4 byte 2 left unrouted.	0.60	Fail	Fail	
+As expected	Probe
+
+Single-ended DDR4 lines drawn 0.2 mm wide where clearance allows. That is about 35 Ω on the inner layers.	0.90	Fail	Pass	
+Unexpected	Probe
+← Motor controller board
+Robot computer board →
+xp
+0
+· 2026
+Home
+Electronics
+PCB layout
+Project Gotchi
+Tasks
+Simulator

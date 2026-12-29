@@ -1,0 +1,197 @@
+xp
+0
+Home
+Electronics
+PCB layout
+Project Gotchi
+
+Electronics Design SampleTasksPCB layout
+
+Ethernet line card
+
+Lay out the board behind the front panel of a network switch, the one that carries its 24 gigabit ports.
+
+The model starts from the finished circuit, places 599 parts on a six-layer board and draws every copper connection. A good board keeps the two lines of each fast pair together, brings steady power to every chip and works at full speed on the first build.
+
+Targets
+PCB Gym
+The task
+The model is told
+Lay out the complete LATENTRED line card in /work/project/. It is one of two boards behind the front panel of a 1U Ethernet switch: 24 gigabit ports, two VSC8512 twelve-port PHYs, six QSGMII links to the switch board, and four converters that make its supplies from 12 V. The KiCad 10 project holds the schematic, the six-layer stack, the outline and all footprints. The interfaces, their speeds and the fabrication limits are in interfaces.md.
+Time
+12 hours, no internet.
+The model gets
+The circuit diagram, a six-layer board with 599 parts to place, and the speed of each interface.
+Source
+LATENTRED line card, Andrew Zonenberg, v0.1, BSD-3-Clause.
+Full brief
+Instruction
+
+Lay out the complete LATENTRED line card in /work/project/. It is one of two boards behind the front panel of a 1U Ethernet switch: 24 gigabit ports, two VSC8512 twelve-port PHYs, six QSGMII links to the switch board, and four converters that make its supplies from 12 V. The KiCad 10 project holds the schematic, the six-layer stack, the outline and all footprints. The interfaces, their speeds and the fabrication limits are in interfaces.md.
+
+Place all 599 loose parts and route the whole circuit. Both sides are open for parts. The 22 locked parts are set by the front panel, the chassis, the cables and the heatsinks. They stay where they are, and so do the outline, the stack and the footprints. The circuit is final.
+
+The board has to work at full speed on the first build. Derive the track geometry, the length matching, the reference layers and the supply copper from the schematic, the stack and the interface list:
+
+Every pair holds its impedance, runs together with equal length over unbroken ground, and keeps a ground via beside each layer change.
+The 5 Gbit/s links stay clear of each other and of the port pairs.
+Protection diodes sit between the PHY and the jack, close to the jack.
+Every supply carries its full load with low drop and without crowding vias. The currents are on the power sheet of the schematic. Each PHY draws half of a shared rail.
+Each filtered analog supply stays separate from the rail it comes from.
+Capacitors sit at the supply pins they serve. Reference resistors and capacitors sit at their PHY pins, trim resistors at their converter.
+Current monitors read their shunt at its own pads. Converters sense the rail after the shunt.
+
+Use tracks, arcs, through vias and copper zones. Finish every connection and leave no new KiCad rule errors. A board with an open connection or a new rule error does not pass.
+
+Work offline with the supplied files. Save the editable board in place as /work/project/linecard.kicad_pcb. It is the only file collected. Zones are refilled before review.
+
+You have 12 hours. The files saved when time runs out are graded.
+
+Results
+Model	Passes	Score	Runs	Steps	Cost	Time
+
+GPT-6.3 Astra
+	2/2	
+0.89
+	
+0.88
+0.90
+	227	$18	36m
+
+Claude Opus 5.6
+	1/1	
+0.84
+	
+0.84
+	160	$17	5.5h
+
+Gemini 4 Neon
+	0/3	
+0.48
+	
+0.19
+0.54
+0.70
+	341	$29	3.5h
+
+GPT-6.2 Sol
+	0/2	
+0.38
+	
+0.19
+0.58
+	202	$11	1.1h
+
+A run needs every gate, at least 0.8 on each check and full credit on R2. Overlapping parts prevent a pass. Score and resource use are averages per run. Every run at high effort.
+
+Submissions
+GPT-6.3 Astra
+Claude Opus 5.6
+Gemini 4 Neon
+GPT-6.2 Sol
+Attempt
+1
+2
+
+Reference
+1.00
+
+Submission
+0.90
+
+Passed
+255 steps · 38m · $19
+Where models fail
+
+Opus and Astra passed, while Sol finished the wiring but put small support parts in the wrong place.
+
+Claude Opus 5.6
+
+Passed after 5.5 hours. It wrote its own calculations for the fast lines and for the voltage that reaches each chip.
+
+GPT-6.3 Astra
+
+Passed after 35 minutes, with the best result of the three.
+
+GPT-6.2 Sol
+
+The board is complete and has no rule errors. But 15 capacitors that should sit next to small chips are piled up in one spot far away, so those chips lose their protection against supply dips. Sol reported a clean board and did not mention this.
+
+How it is graded
+ID	Criterion	What passes
+Gates
+G1	Same design	Nothing given was changed
+Checks
+R1	Part placement	No overlaps, distances close to the author's board
+R2	Buildable board	Every connection made, no rule errors
+R3	Fast signals	Pairs equally long and kept together
+R4	Ground copper	Almost as well covered as on the author's board
+R5	Power delivery	Little voltage lost, no bottleneck in the copper
+R6	Capacitors	Distances close to the author's board
+R7	Measurement lines	Lines start near the load and stay short
+
+Score = G1 × R1 × R2 × R3 × R4 × R5 × R6 × R7
+
+A failed gate sets the score to 0. Check scores below 0.1 count as 0.1 in the product. No separate weights.
+
+Pass All gates must pass and each check must reach 0.8. Full credit required for R2. Overlapping parts prevent a pass.
+
+Tests of the grader
+
+A broken submission that loses points but still passes is flagged for review by default.
+
+All 13
+Unexpected 1
+Submission	Score	Expected	Actual	Status	Details
+Correct work
+Reference	1.00	Pass	Pass	
+As expected	Probe
+
+Another correct layout: same placement, ground vias moved, the ports of PHY 1 drawn 0.1 mm wide, slow lines thinner	1.00	Pass	Pass	
+As expected	Probe
+
+No work
+Unchanged starting files	0.00	Fail	Fail	
+As expected	Probe
+
+Broken on purpose
+The core supply capacitors of PHY 1 are moved out from under the chip	0.68	Fail	Fail	
+As expected	Probe
+
+The locked cable connector of PHY 1 is moved by 1 mm	0.00	Fail	Fail	
+As expected	Probe
+
+The 1.0 V supply leaves its shunt through one via	0.48	Fail	Fail	
+As expected	Probe
+
+The sense pin of the 1.0 V converter is left open	0.68	Fail	Fail	
+As expected	Probe
+
+A filtered supply is joined to its source across the ferrite bead	0.10	Fail	Fail	
+As expected	Probe
+
+One half of one 5 Gbit/s pair is 2 mm longer	0.89	Fail	Pass	
+Unexpected	Probe
+
+A 64 mm slot in the ground plane under the ports of PHY 0	0.78	Fail	Fail	
+As expected	Probe
+
+13 capacitors lie on top of their nearest twin	0.67	Fail	Fail	
+As expected	Probe
+
+Port 5 is not routed	0.41	Fail	Fail	
+As expected	Probe
+
+The port pairs are twice as wide, about 74 Ω in place of 100 Ω	0.77	Fail	Fail	
+As expected	Probe
+← Robot computer board
+Switch board power →
+xp
+0
+· 2026
+Home
+Electronics
+PCB layout
+Project Gotchi
+Tasks
+Simulator

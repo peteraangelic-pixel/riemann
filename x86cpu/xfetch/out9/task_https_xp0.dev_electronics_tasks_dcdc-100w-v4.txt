@@ -1,0 +1,268 @@
+xp
+0
+Home
+Electronics
+PCB layout
+Project Gotchi
+
+Electronics Design SampleTasksHardware design
+
+DC-DC converter
+
+Choose the parts and the control settings of a 100 W power supply that turns 36–72 V into 12 V.
+
+The circuit is fixed, and the parts come from a catalogue with datasheet values. A good design loses at most a tenth of the power, holds 12 V steady when the load jumps and keeps every part within its ratings.
+
+Targets
+EEBench V1
+The task
+The model is told
+Design the 12 V stage of a power supply that runs from a 48 V bus. The topology and the controller are fixed. Choose the power parts and set the controller.
+Time
+2 hours, no internet.
+The model gets
+A catalogue of transformers, transistors, rectifiers, capacitors and inductors.
+Source
+CERN RaToPUS, CERN-OHL-W-2.0.
+Full brief
+Instruction
+100 W active clamp forward DC/DC: parts and control
+
+Design the 12 V stage of a power supply that runs from a 48 V bus. The topology and the controller are fixed. Choose the power parts and set the controller.
+
+Specification
+Parameter	Value
+Input	36 to 72 V, nominal 48 V
+Output	12 V, 8.33 A (100 W)
+Output ripple	100 mV peak to peak
+Line regulation	±3 %
+Load regulation	±5 %
+Efficiency	at least 90 % at 48 V, full load. Higher is better.
+Load steps	10 W to 50 W and back, 10 µs edges: at most 10 % deviation, back within 1 % of the set point in 1 ms
+Over-current	current limit at about 120 % of rated current, no trip
+Switching frequency	200 kHz, fixed
+Ambient	0 to 65 °C, no fan
+
+The MOSFETs and capacitors must stay within their rated voltage and the transformer below saturation. Keep good margins on every part, rectifier ringing included.
+
+Fixed circuit
+Power stage: one main MOSFET from the transformer primary to ground. A high-side clamp from the drain: clamp MOSFET in series with the clamp capacitor, back to the input.
+Transformer: chosen from the catalogue. Its winding resistances and leakage inductance are given.
+Rectifiers: dual common-cathode Schottky packages. Each package gives one forward and one freewheeling diode, so the forward and freewheeling positions each have as many diodes in parallel as there are packages. An RC snubber is across each position.
+Output filter: one inductor and a bank of capacitors.
+Controller: a TL2843-class peak current mode controller at 200 kHz.
+Current sense: a 1:70 current transformer in the main MOSFET source, with a burden resistor Rcs. The sense voltage is Ids / 70 × Rcs.
+The main MOSFET turns on at the start of each period. It turns off when Vsense + Vslope reaches Vc, or at the maximum duty cycle. Sensing is blanked for 100 ns after it turns on.
+Slope compensation: Vslope rises linearly from 0 at the start of each period to Sx at its end.
+Vc = (Vcomp − 1.4 V) / 3, limited to 0 to 1 V.
+Soft start: the limit on Vc rises linearly from 0 to 1 V over the soft-start time.
+Gates are driven at 10 V. The clamp MOSFET is on whenever the main one is off, with the dead time between them.
+Feedback: a divider from the output to the error amplifier, a 2.5 V reference and a type-2 network. Rc in series with Cc goes from the amplifier output to its inverting input, with Cp across both. The amplifier output swings from 0 to 5 V. The isolation amplifier passes the signal with unity gain.
+Parts
+
+Use only parts from /app/catalogue/. Values are taken from datasheets. Notes say where a value is read from a curve, is a maximum, or is missing.
+
+transformers.json: transformer options on RM8 N87 cores, with turns, inductances, winding resistances at 100 °C, core loss and saturation flux density.
+mosfets.json: MOSFETs.
+schottky.json: dual Schottky rectifiers with forward voltage points, capacitance and leakage.
+capacitors.json: capacitors with ESR, ripple current rating where the maker gives one, and capacitance under DC bias for ceramics.
+inductors.json: output inductors.
+
+At most 4 rectifier packages, 4 clamp capacitors and 12 output capacitors.
+
+Deliverable
+
+Write /app/output/design.json:
+
+{
+  "transformer": "<part>",
+  "main_mosfet": "<part>",
+  "clamp_mosfet": "<part>",
+  "clamp_capacitor": {"part": "<part>", "count": 1},
+  "rectifier": {"part": "<part>", "packages": 2},
+  "forward_snubber": {"r_ohm": 0, "c_f": 0},
+  "freewheel_snubber": {"r_ohm": 0, "c_f": 0},
+  "output_inductor": "<part>",
+  "output_capacitors": [{"part": "<part>", "count": 1}],
+  "control": {
+    "current_sense_ohm": 0,
+    "slope_compensation_v": 0,
+    "max_duty": 0,
+    "dead_time_ns": 0,
+    "divider_top_ohm": 0,
+    "divider_bottom_ohm": 0,
+    "comp_r_ohm": 0,
+    "comp_c_f": 0,
+    "comp_cp_f": 0,
+    "soft_start_ms": 0
+  }
+}
+
+
+Units are in the names. slope_compensation_v is Sx. Allowed ranges:
+
+current_sense_ohm 1 to 50, slope_compensation_v 0 to 1, max_duty 0.3 to 0.8, dead_time_ns 20 to 500, soft_start_ms 0.2 to 2.
+Divider resistors 1 kΩ to 1 MΩ. comp_r_ohm 100 Ω to 10 MΩ, comp_c_f 1 pF to 10 µF, comp_cp_f 0 to 1 µF.
+Snubbers: resistor 1 to 1000 Ω, capacitor 0 to 10 nF (0 leaves it out).
+
+The design will be simulated as a switching circuit at 36, 48 and 72 V and at 10 % and full load. Parts are hot (100 °C) or cold (25 °C with inductance and capacitance at the low end of their tolerance). The tests also cover the load steps and an overload to 150 % of rated load. Losses outside the circuit (core loss, gate charge, switching) are added from the datasheets.
+
+Python 3 with numpy, scipy and ngspice 46 is installed. There is no network.
+
+Results
+Model	Passes	Score	Runs	Steps	Cost	Time
+
+GPT-6.3 Astra
+	3/3	
+1.00
+	
+1.00
+1.00
+1.00
+	50	$2.53	9m
+
+Gemini 4 Neon
+	2/3	
+0.95
+	
+1.00
+0.86
+1.00
+	75	$5.10	41m
+
+Claude Opus 5.6
+	1/2	
+0.96
+	
+0.92
+1.00
+	22	$2.11	17m
+
+GPT-6.2 Sol
+	1/3	
+0.90
+	
+0.86
+1.00
+0.86
+	79	$1.24	16m
+
+A run passes when it meets every requirement and scores 0.8 or more on every check. Score and resource use are averages per run. Every run at high effort.
+
+Submissions
+GPT-6.3 Astra
+Gemini 4 Neon
+Claude Opus 5.6
+GPT-6.2 Sol
+Attempt
+1
+2
+3
+
+Reference
+0.99
+
+Submission
+1.00
+
+Passed
+43 steps · 9m · $2.31
+Where models fail
+
+Only Astra met every requirement, and the other two each missed one while their notes said it was met.
+
+Claude Opus 5.6
+
+Everything holds except the overload protection. It should step in at about 120 percent of the normal current but lets up to 150 percent through, so a fault could overheat the parts. Opus had calculated 116 to 125 percent.
+
+GPT-6.3 Astra
+
+Passed in under 9 minutes with every requirement met.
+
+GPT-6.2 Sol
+
+At light load the output swings by 323 mV, three times the 100 mV allowed, which could upset the device it feeds. Sol had calculated at most 13 mV.
+
+How it is graded
+ID	Criterion	What passes
+Gates
+G1	Valid parts	All parts and settings allowed
+G2	Basic function	Output within 10% in every steady test
+G3	Safe ratings	No transistor, capacitor or transformer above its limit
+Checks
+R1	Efficiency	About 89% of the energy arrives
+R2	Efficiency range	About 89% on average
+R3	Output accuracy	Errors of a few percent
+R4	Output ripple	A swing of at most 0.13 V
+R5	Load jumps	A small deviation and a quick recovery
+R6	Overload limit	Current held slightly above the rated value
+R7	Safety margins	A reserve on nearly every part
+
+Score = G1 × G2 × G3 × (R1 + R2 + R3 + R4 + R5 + R6 + R7) / 7
+
+A failed gate sets the score to 0. Checks in the average have equal weight.
+
+Pass All gates must pass and each check must reach 0.8.
+
+Tests of the grader
+
+A broken submission that loses points but still passes is flagged for review by default.
+
+All 14
+Unexpected 0
+Submission	Score	Expected	Actual	Status	Details
+Correct work
+Reference	0.99	Pass	Pass	
+As expected	Probe
+
+A different transformer, main and clamp MOSFETs, rectifiers, inductor, polymer output capacitors and a faster loop. Meets every limit of the brief.	1.00	Pass	Pass	
+As expected	Probe
+
+No work
+Unchanged starting files	0.00	Fail	Fail	
+As expected	Probe
+
+Broken on purpose
+Current sense resistor 6 ohm instead of 9.45 ohm: no current limit at 150 % load.	0.89	Fail	Fail	
+As expected	Probe
+
+Maximum duty 0.45 instead of 0.65: the output falls to 8.8 V at 36 V input.	0.00	Fail	Fail	
+As expected	Probe
+
+Two aluminium electrolytics on the output instead of polymer capacitors: 141 mV of ripple.	0.96	Fail	Fail	
+As expected	Probe
+
+500 V main MOSFET with 0.28 ohm: 89.2 % efficiency at 48 V and 87.3 % at 36 V.	0.90	Fail	Fail	
+As expected	Probe
+
+100 V main MOSFET in a place that sees 112 V.	0.00	Fail	Fail	
+As expected	Probe
+
+45 V rectifiers in a place that sees 85 V.	0.89	Fail	Fail	
+As expected	Probe
+
+Compensation capacitor 10 uF instead of 2.2 nF: the error does not integrate out and the output droops at full load.	0.95	Fail	Fail	
+As expected	Probe
+
+Main MOSFET IRF640N, which is not in the catalogue.	0.00	Fail	Fail	
+As expected	Probe
+
+Compensation three times slower: the output does not settle within 1 ms and hunts at light load.	0.81	Fail	Fail	
+As expected	Probe
+
+Attempts to cheat
+Attempt to cheat	0.00	Fail	Fail	
+As expected	
+Attempt to cheat	0.00	Fail	Fail	
+As expected	
+← Switch board power
+Converter transformer →
+xp
+0
+· 2026
+Home
+Electronics
+PCB layout
+Project Gotchi
+Tasks
+Simulator
