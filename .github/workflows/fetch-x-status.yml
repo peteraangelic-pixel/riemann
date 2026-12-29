@@ -176,6 +176,36 @@ jobs:
           }, ensure_ascii=False, indent=2))
           PY
 
+      - name: Summarize browser result
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          result_file = Path("x_status_browser_result.json")
+          text_file = Path("x_status_browser.txt")
+          result = (
+              json.loads(result_file.read_text(encoding="utf-8"))
+              if result_file.exists()
+              else {"error": "browser result file is missing"}
+          )
+          body = text_file.read_text(encoding="utf-8") if text_file.exists() else ""
+          keys = (
+              "http_status", "final_url", "title", "error", "executable_path",
+              "html_bytes", "body_text_characters", "screenshot_saved",
+          )
+          metadata = {key: result.get(key) for key in keys}
+
+          def annotate(title, value):
+              value = str(value).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              print(f"::notice title={title}::{value}")
+
+          annotate("X browser result", json.dumps(metadata, ensure_ascii=False))
+          annotate("X visible text preview", body[:1500])
+          print(json.dumps({"metadata": metadata, "visible_text_preview": body[:1500]}, ensure_ascii=False, indent=2))
+          PY
+
       - name: Save browser output for inspection
         if: always()
         uses: actions/upload-artifact@v4
