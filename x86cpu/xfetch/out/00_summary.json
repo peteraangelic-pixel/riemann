@@ -4,6 +4,5 @@
   "syndication": "FAIL HTTP Error 403: Forbidden",
   "jina_len": 928,
   "api_text": "I gave Claude Opus 5.6 and GPT-6.3 Astra a chip task like the one in OpenAI's GPT-Ada release: design a 64-bit processor from scratch. Same prompt, both at high effort.\n\nAstra took 43 minutes and cost $8.78. Opus took all 24 hours and cost $96.67.\n\nHere's the one I'd use.",
-  "x_articles": 0,
-  "playwright": "OK"
+  "playwright": "FAIL No module named 'playwright'"
 }
