@@ -1,0 +1,10 @@
+requested_url=https://x.com/naumov_0/status/2137308001497186517?s=19
+browser=Chromium via Playwright
+executable_path=/usr/bin/google-chrome
+http_status=200
+final_url=https://x.com/naumov_0/status/2137308001497186517?s=19
+title=Aleksei Naumov on X: "I gave Claude Opus 5.6 and GPT-6.3 Astra a chip task like the one in OpenAI's GPT-Ada release: design a 64-bit processor from scratch. Same prompt, both at high effort. Astra took 43 minutes and cost $8.78. Opus took all 24 hours and cost $96.67. Here's the one I'd use." / X
+error=None
+html_bytes=222491
+body_text_characters=3153
+screenshot_saved=True

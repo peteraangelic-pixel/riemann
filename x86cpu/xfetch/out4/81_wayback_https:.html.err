@@ -1,2 +1,2 @@
 https://web.archive.org/web/2026/https://x.com/naumov_0/status/2137308001497186517/with_replies
-HTTPError: HTTP Error 404: NOT FOUND
+URLError: <urlopen error [Errno 111] Connection refused>

@@ -1,0 +1,584 @@
+{
+  "requested_url": "https://x.com/naumov_0/status/2137308001497186517?s=19",
+  "browser": "Chromium via Playwright",
+  "executable_path": "/usr/bin/google-chrome",
+  "http_status": 200,
+  "final_url": "https://x.com/naumov_0/status/2137308001497186517?s=19",
+  "title": "Aleksei Naumov on X: \"I gave Claude Opus 5.6 and GPT-6.3 Astra a chip task like the one in OpenAI's GPT-Ada release: design a 64-bit processor from scratch. Same prompt, both at high effort. Astra took 43 minutes and cost $8.78. Opus took all 24 hours and cost $96.67. Here's the one I'd use.\" / X",
+  "error": null,
+  "responses": [
+    {
+      "status": 200,
+      "url": "https://x.com/naumov_0/status/2137308001497186517?s=19"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/styles-cf42fc920a4bf.css"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/entry-client-logged-out-c9fb96dc5d868.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c9f20275f3069.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/fonts/subset/Chirp-Regular.c88864db.latin.woff2"
+    },
+    {
+      "status": 200,
+      "url": "https://api.x.com/1.1/guest/activate.json"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/startup-dynamic-c32a235bb089f.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/startup-cde983fc0403d.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/startup-vendor-c5eefdcbbd55c.js"
+    },
+    {
+      "status": 200,
+      "url": "https://api.x.com/1.1/help/settings.json?include_zero_rate=true&feature_set_token=2141675ba3bfc0563a972fa2c8d6b75b76b0ade2"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c58f177276aeb.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/ccbf2b2b1c144.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c297a5d33a994.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c11b28a585362.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c141b7990b19c.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/ca6ea5bb58de3.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/dcba3c3ba-cdfbf36e0ce69.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/cfbe534b8906f.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/d45104b32-ce82c9888cf94.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c1e71e353d077.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c3415c3466095.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c60b6271c613a.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c4f960c7b348c.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/d7d77a563-c6759aa4ef14b.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c867b5164582e.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/d7f22ec3c-c7e7a93a34975.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c9549fddffa50.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/ca5bf764239a0.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/ca55c776a6cad.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/d2d4e0e59-c71de355386a7.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/dedc2ba34-c2bf9234d8136.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c9440731dc139.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/d8b41723d-caa7e184ce6f5.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c337b31dfad02.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/dbe92cb7a-c8b6c727d932b.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/ccee16ee14021.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/deed97f77-c78e946aa1b76.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/d34d1101f-c2a7b6562c46a.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c5690d088c6cd.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/df73ffccc-c4757f43e9b3e.js"
+    },
+    {
+      "status": 200,
+      "url": "https://o30969.ingest.us.sentry.io/api/4511225020219392/envelope/?sentry_version=7&sentry_key=b523016f172e2f101d4f771b022ba96c&sentry_client=sentry.javascript.react%2F11.27.0"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c138a75223e0a.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c1668c6eb185a.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/d1dc5ae5b-c6eb8c73f2b40.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c822a670f64eb.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c1abd7f72e649.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c5c66edb346ac.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c4dbaf2cf3fe2.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c4be7afbbb0d6.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/d1675d9bf-c88e9654de487.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/d4408d31b-cc4cd4ae17495.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/caa490e2d1ca7.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/cb64a0f0c68af.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c7e097e3fd639.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c526c52bcdef8.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c23c19798dabe.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/df8bae0e9-ce72d76ae9be2.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/ced99f24aae09.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/cf522644acd9c.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c9cd8dbbbf35a.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/fonts/subset/Chirp-Bold.d8ac01b2.latin.woff2"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/fonts/subset/Chirp-Medium.ca6d679a.latin.woff2"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/favicons/twitter.3.ico"
+    },
+    {
+      "status": 400,
+      "url": "https://api.x.com/1.1/onboarding/referrer.json"
+    },
+    {
+      "status": 200,
+      "url": "https://api.x.com/1.1/hashflags.json"
+    },
+    {
+      "status": 200,
+      "url": "https://api.x.com/graphql/z4xHEqwHAXplpgtdBsBGQw/TweetResultByRestId?variables=%7B%22restId%22%3A%222137308001497186517%22%2C%22withFocalTweet%22%3Atrue%2C%22__relay_internal__pv__xclientsfeaturesappviewerisloggedinrelayprovider%22%3Afalse%2C%22__relay_internal__pv__xclientsfeaturestranslationgroktranslatedpostenabledrelayprovider%22%3Atrue%2C%22__relay_internal__pv__replydownvoteenabledrelayprovider%22%3Afalse%2C%22__relay_internal__pv__xclientsfeaturestweetcomponentspostctapostctafetchenabledrelayprovider%22%3Atrue%2C%22__relay_internal__pv__xclientsfeaturestweetcomponentsgrokanalyzepostrelayprovider%22%3Atrue%2C%22__relay_internal__pv__xclientsfeaturestranslationnoteautotranslationenabledrelayprovider%22%3Atrue%2C%22__relay_internal__pv__brandpartnerlabelenabledrelayprovider%22%3Afalse%2C%22__relay_internal__pv__brandpartnerreviewenabledrelayprovider%22%3Afalse%2C%22__relay_internal__pv__xclientsfeaturestweetcomponentsmediavideochaptersfetchenabledrelayprovider%22%3Afalse%2C%22__rel"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c6bc4053ed7ec.js"
+    },
+    {
+      "status": 200,
+      "url": "https://pbs.twimg.com/amplify_video_thumb/2137307517302579200/img/MllcqxQeTLQOtHpy?format=webp&name=medium"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/dbc06f72a-c3120b2ab42cc.js"
+    },
+    {
+      "status": 200,
+      "url": "https://pbs.twimg.com/profile_images/2061779481929424896/0XSkL2EC_normal.jpg"
+    },
+    {
+      "status": 404,
+      "url": "https://api.x.com/2/guide.json?count=5&display_location=web_sidebar"
+    },
+    {
+      "status": 200,
+      "url": "https://api.x.com/graphql/8Dby7tdrCxUuS7XY1hOwIw/TweetDetail?variables=%7B%22controllerData%22%3Anull%2C%22cursor%22%3Anull%2C%22focalTweetId%22%3A%222137308001497186517%22%2C%22rankingMode%22%3Anull%2C%22referrer%22%3Anull%2C%22ruxContext%22%3Anull%2C%22withFocalTweet%22%3Atrue%2C%22withRuxInjections%22%3Afalse%2C%22__relay_internal__pv__xclientsfeaturesappviewerisloggedinrelayprovider%22%3Afalse%2C%22__relay_internal__pv__xclientsfeaturestweetcomponentssupplementaryframeenabledrelayprovider%22%3Afalse%2C%22__relay_internal__pv__xclientsfeaturestranslationgroktranslatedpostenabledrelayprovider%22%3Atrue%2C%22__relay_internal__pv__replydownvoteenabledrelayprovider%22%3Afalse%2C%22__relay_internal__pv__xclientsfeaturestweetcomponentspostctapostctafetchenabledrelayprovider%22%3Atrue%2C%22__relay_internal__pv__xclientsfeaturestweetcomponentsgrokanalyzepostrelayprovider%22%3Atrue%2C%22__relay_internal__pv__xclientsfeaturestranslationnoteautotranslationenabledrelayprovider%22%3Atrue%2C%22__"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/dd4e0c928-c5b58d078d78a.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/favicons/twitter.3.ico"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/pl/O9mK8PlSmfZ4vUqy.m3u8?tag=29&v=cfc"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/pl/avc1/320x400/ZhhFA8O0mAOcp_B1.m3u8"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/pl/mp4a/32000/_CO7XIvgysMQnn0B.m3u8"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/vid/avc1/0/3000/320x400/t3mvySvZ92HSoL45.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://api.x.com/1.1/session/update.json"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/aud/mp4a/0/3000/32000/romn8VCrq_MzfFJb.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/aud/mp4a/0/0/32000/WvAYyGHhodE15nZ6.mp4"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/pl/avc1/1080x1350/Qkyx-oP8xuYI9QM_.m3u8"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/pl/mp4a/128000/xWjfXf5AZcbthOEV.m3u8"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c36ae1bed5273.js"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/aud/mp4a/0/0/128000/OWQYop12sxMZnAdO.mp4"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/vid/avc1/0/0/1080x1350/y3Wv11DTyLBzjA8b.mp4"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/vid/avc1/0/3000/1080x1350/EHz2dpEgGOahrU3P.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://pbs.twimg.com/media/Hak99CsWIAAj6lE?format=jpg&name=small"
+    },
+    {
+      "status": 200,
+      "url": "https://pbs.twimg.com/media/Hak-RH_W8AACoc7?format=jpg&name=small"
+    },
+    {
+      "status": 200,
+      "url": "https://pbs.twimg.com/media/Hak-EhLWMAARZa-?format=png&name=small"
+    },
+    {
+      "status": 200,
+      "url": "https://pbs.twimg.com/media/Hak-RGMWEAAN8Vm?format=jpg&name=small"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c8e34b6d8d9c1.js"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/aud/mp4a/0/3000/128000/2ggqJGxYLuYN36Gl.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/db7df1b73-cddbb1d2f3f75.js"
+    },
+    {
+      "status": 200,
+      "url": "https://accounts.google.com/gsi/client"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/vid/avc1/3000/6000/1080x1350/-O3k1oCqsxb6C0g0.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/aud/mp4a/3000/6000/128000/tuUgN72RfWoexhxc.m4s"
+    },
+    {
+      "status": 200,
+      "url": "blob:https://x.com/5e11e0d5-58bf-4b0d-b26b-b7c40e5a93d8"
+    },
+    {
+      "status": 200,
+      "url": "blob:https://x.com/372b5dc2-ec0e-4518-bef4-a8b42fff4376"
+    },
+    {
+      "status": 200,
+      "url": "https://accounts.google.com/gsi/style"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/vid/avc1/6000/9000/1080x1350/08kA_2QavWqbFDso.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/aud/mp4a/6000/9000/128000/sP1xW15ImXSkFWCI.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://accounts.google.com/gsi/button?theme=outline&size=large&shape=pill&logo_alignment=center&text=continue_with&is_fedcm_supported=true&ux_mode=popup&fedcm_button=false&client_id=49625052041-kgt0hghf445lmcmhijv46b715m2mpbct.apps.googleusercontent.com&iframe_id=gsi_559584_822011&cas=55V5g9StaBmLtUaVRvh7uomG%2F8iCSL%2FI0PLb%2B%2BROUDw&hl=en"
+    },
+    {
+      "status": 200,
+      "url": "https://accounts.google.com/gsi/status?client_id=49625052041-kgt0hghf445lmcmhijv46b715m2mpbct.apps.googleusercontent.com&cas=55V5g9StaBmLtUaVRvh7uomG%2F8iCSL%2FI0PLb%2B%2BROUDw&bs=zNjBqjwteKlVvsUfxO0YCEeVKcZrwNxm6UXaBWjGCJI&has_opted_out_fedcm=false"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/vid/avc1/9000/12000/1080x1350/XJLGE7I7L-zY3G0Q.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/aud/mp4a/9000/12000/128000/zmAz-ViHtTi5Mdh-.m4s"
+    },
+    {
+      "status": 404,
+      "url": "https://api.x.com/2/guide.json?count=5&display_location=web_sidebar"
+    },
+    {
+      "status": 200,
+      "url": "https://google.com/.well-known/web-identity"
+    },
+    {
+      "status": 200,
+      "url": "https://fonts.gstatic.com/s/googlesans/v62/4UaRrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iq2vgCI.woff2"
+    },
+    {
+      "status": 200,
+      "url": "https://accounts.google.com/gsi/fedcm/config/passive.json"
+    },
+    {
+      "status": 200,
+      "url": "https://accounts.google.com/gsi/fedcm/listaccounts"
+    },
+    {
+      "status": 200,
+      "url": "https://api.x.com/1.1/session/update.json"
+    },
+    {
+      "status": 404,
+      "url": "https://api.x.com/2/guide.json?count=5&display_location=web_sidebar"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/aud/mp4a/12000/15000/128000/qurOz2eYzJTtu54V.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/vid/avc1/12000/15000/1080x1350/pMuMWE82u0nN20PV.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/c7157ecafc46a.js"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/x-web/x-web/assets/tap-hand-c553fb4e7c805.png"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/aud/mp4a/15000/18000/128000/UfaDvqH8yHy_q7XZ.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/vid/avc1/15000/18000/1080x1350/BSRtMXPjsyl9y8JM.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://api.x.com/1.1/session/update.json"
+    },
+    {
+      "status": 404,
+      "url": "https://api.x.com/2/guide.json?count=5&display_location=web_sidebar"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/vid/avc1/18000/21000/1080x1350/8a9mWuI3WNmhiLne.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/aud/mp4a/18000/21000/128000/HK4XhqYzzqgAx3Rx.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://api.x.com/1.1/session/update.json"
+    },
+    {
+      "status": 200,
+      "url": "https://play.google.com/log?format=json&hasfast=true&authuser=0"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/aud/mp4a/21000/24000/128000/PAlWq5OdfVgguYIN.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/vid/avc1/21000/24000/1080x1350/JhawR0yTEQyaa9UF.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://api.x.com/1.1/session/update.json"
+    },
+    {
+      "status": 200,
+      "url": "https://api.x.com/1.1/session/update.json"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/vid/avc1/24000/27000/1080x1350/jrT1cvAZc-zOisqf.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/aud/mp4a/24000/27000/128000/lNMmCK6oYSb7DFxf.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://api.x.com/1.1/session/update.json"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/vid/avc1/27000/30000/1080x1350/Njx1Uqak6C8GWudi.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://video.twimg.com/amplify_video/2137307517302579200/aud/mp4a/27000/30000/128000/LABIlYp3I8UBuCx0.m4s"
+    },
+    {
+      "status": 200,
+      "url": "https://abs.twimg.com/sticky/default_profile_images/default_profile_normal.png"
+    },
+    {
+      "status": 200,
+      "url": "https://pbs.twimg.com/media/Hak-HfuWYAAOgyc?format=png&name=small"
+    },
+    {
+      "status": 200,
+      "url": "https://pbs.twimg.com/media/Hak-K3gWAAAbplm?format=png&name=small"
+    },
+    {
+      "status": 200,
+      "url": "https://api.x.com/1.1/session/update.json"
+    },
+    {
+      "status": 200,
+      "url": "https://api.x.com/1.1/session/update.json"
+    },
+    {
+      "status": 200,
+      "url": "https://api.x.com/1.1/session/update.json"
+    },
+    {
+      "status": 200,
+      "url": "https://api.x.com/1.1/graphql/viewer_context.json"
+    }
+  ],
+  "request_failures": [
+    {
+      "url": "https://api.x.com/1.1/jot/external_referer.json",
+      "failure": "net::ERR_FAILED"
+    }
+  ],
+  "html_bytes": 222539,
+  "body_text_characters": 3153,
+  "screenshot_saved": true
+}

@@ -1,0 +1,127 @@
+Post
+Aleksei Naumov on X: "I gave Claude Opus 5.6 and GPT-6.3 Astra a chip task like the one in OpenAI's GPT-Ada release: design a 64-bit processor from scratch. Same prompt, both at high effort. Astra took 43 minutes and cost $8.78. Opus took all 24 hours and cost $96.67. Here's the one I'd use."
+Conversation
+Aleksei Naumov
+@naumov_0
+I gave Claude Opus 5.6 and GPT-6.3 Astra a chip task like the one in OpenAI's GPT-Ada release: design a 64-bit processor from scratch. Same prompt, both at high effort.
+
+Astra took 43 minutes and cost $8.78. Opus took all 24 hours and cost $96.67.
+
+Here's the one I'd use.
+00:18 / 00:50
+Picture-in-Picture
+Full screen
+10:01 PM · Dec 27, 2026
+·
+526.4K
+Views
+80
+73
+1.2K
+589
+Aleksei Naumov
+@naumov_0
+Dec 27
+I'd take the Opus chip. It's 5× faster than Astra's, and 6× faster than CVA6, an open-source processor.
+
+It cost 11× more and still has 2 failing tests out of 1,215. If you need a small processor that just works, take Astra's. It passed them all.
+View media
+1
+3
+108
+23K
+Aleksei Naumov
+@naumov_0
+Dec 27
+Opus runs at 928 MHz, Astra at 445. Opus also does more per clock tick: up to three instructions at once, against one for Astra.
+
+Astra used only 38% of the area I allowed. It had room for a much faster design and didn't use it. Opus used 94%.
+View media
+View media
+1
+4
+94
+20K
+Aleksei Naumov
+@naumov_0
+Dec 27
+My favorite part: 20 hours in, one of Opus's own 2,500 random test programs gave a wrong result. The bug was in every layout it had saved.
+
+It fixed the bug, but ran out of time before a new layout finished. So I ran the layout on its last files and graded that.
+View media
+1
+35
+18K
+Aleksei Naumov
+@naumov_0
+Dec 27
+So why did Opus take 24 hours? Mostly it was waiting for its own tools.
+
+The model itself worked for about 2.4 hours. The other 21.6 went to commands running, mostly layouts and simulations.
+View media
+5
+1
+61
+15K
+Aleksei Naumov
+@naumov_0
+Dec 27
+You still have to check its work. On the Opus chip, two test programs never finish, because interrupts arrive about every 60 clock ticks.
+
+That's the first thing I'd fix. My grader is strict, so by its rules Astra passes the task and Opus doesn't.
+View media
+1
+30
+13K
+Aleksei Naumov
+@naumov_0
+Dec 27
+It's one run each, and nobody has manufactured these chips. My reference and area limit aren't OpenAI's, so don't compare these numbers with GPT-Ada's.
+
+An 8-hour Opus run and all the checks are here too:
+xp0.dev
+64-bit processor · Electronics Design Sample · xp0
+Frontier agents lay out boards, design power converters and build parts of chips. Scores, costs, every run and its trajectory.
+1
+26
+11K
+Regular Human
+@JerrycockDaniel
+Dec 27
+Why not give astra persistent?
+1
+138
+8.5K
+See all the replies
+Continue to X
+Log in or sign up for X
+
+See what’s happening and join the conversation
+
+Continue with phone
+Continue with Apple
+Continue with Google
+Continue with Google
+or
+Log in with username or email
+Relevant people
+Aleksei Naumov
+@naumov_0
+Follow
+building stuff
+prev founding member unreallabs.ai (backed by Sequoia)
+What’s happening
+Show more
+Terms
+·
+Privacy
+·
+Cookies
+·
+Accessibility
+·
+Ads Info
+·
+More
+© 2026 X Corp.
+Scan to get the app
