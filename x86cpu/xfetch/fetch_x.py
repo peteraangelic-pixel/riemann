@@ -78,6 +78,21 @@ def main():
         except Exception as e:
             save_err("03_jina.err", e); results["jina"] = f"FAIL {e}"
 
+    # 3b. fxtwitter / vxtwitter API (JSON z trescia posta)
+    for name, url in (
+        ("03b_fxtwitter.json", f"https://api.fxtwitter.com/{SCREEN_NAME}/status/{STATUS_ID}"),
+        ("03c_vxtwitter.json", f"https://api.vxtwitter.com/Twitter/status/{STATUS_ID}"),
+    ):
+        try:
+            st, data = http_get(url, timeout=30)
+            save(name, data)
+            j = json.loads(data)
+            t = j.get("tweet") or j
+            if isinstance(t, dict) and t.get("text"):
+                results["api_text"] = t.get("text")
+        except Exception as e:
+            save_err(name.replace(".json", ".err"), e)
+
     # 4. mirrory Nitter (HTML z watkiem i komentarzami)
     mirrors = [
         "https://nitter.poast.org",

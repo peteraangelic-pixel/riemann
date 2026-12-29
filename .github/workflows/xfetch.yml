@@ -2,14 +2,21 @@ name: xfetch
 
 # Pobiera strone X (post + komentarze) z runnera ubuntu-latest:
 # przegladarka Chromium (Playwright) + endpointy API + mirrory.
-# Wyniki zapisuja sie do artefaktu "x-post" i do logu.
-# Uruchomienie: gh workflow run xfetch.yml --ref <branch>
+# Wyniki commituje z powrotem do galezi (x86cpu/xfetch/out/) - logi i artefakty
+# sa niedostepne z zewnatrz, wiec tresc laduje w repo.
+# Uruchomienie: push zmian w tym pliku / gh workflow run xfetch.yml --ref <branch>
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - arena/030d5856-riemann
+    paths:
+      - .github/workflows/xfetch.yml
+      - x86cpu/xfetch/**
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   fetch:
@@ -17,6 +24,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -37,20 +46,19 @@ jobs:
           cd x86cpu/xfetch
           python3 fetch_x.py 2>&1 | tee run2.log || true
 
-      - name: Wypisz wyniki do logu
+      - name: Podsumowanie do logu
         run: |
           cd x86cpu/xfetch/out 2>/dev/null || exit 0
           echo "===== 00_summary.json ====="; cat 00_summary.json 2>/dev/null
-          echo "===== 06_x_tweets.txt (pierwsze 12000 znakow) ====="
-          head -c 12000 06_x_tweets.txt 2>/dev/null
-          echo "===== 03_jina.md (pierwsze 8000 znakow) ====="
-          head -c 8000 03_jina.md 2>/dev/null
-          echo "===== 05_x_page.txt (pierwsze 8000 znakow) ====="
-          head -c 8000 05_x_page.txt 2>/dev/null
+          echo "===== 06_x_tweets.txt (12k znakow) ====="; head -c 12000 06_x_tweets.txt 2>/dev/null
+          echo "===== 03_jina.md (8k znakow) ====="; head -c 8000 03_jina.md 2>/dev/null
 
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: x-post
-          path: x86cpu/xfetch/out/
-          retention-days: 7
+      - name: Zapisz wyniki do repo (git push)
+        run: |
+          cd x86cpu/xfetch/out 2>/dev/null || { echo "brak wynikow"; exit 0; }
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add x86cpu/xfetch/out
+          git commit -m "xfetch: wyniki pobierania posta X [skip ci]" || echo "nic do commita"
+          git push origin HEAD:arena/030d5856-riemann
