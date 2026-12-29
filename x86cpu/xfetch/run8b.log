@@ -1,2 +1,3 @@
 [err] https://xp0.dev/internal/electronics/index.json: HTTP Error 403: Forbidden
+[err] https://xp0.dev/internal/electronics/index.json?x=1: HTTP Error 403: Forbidden
 done
