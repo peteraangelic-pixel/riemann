@@ -1,0 +1,30 @@
+[ok] https://x-com.translate.goog/naumov_0/status/2137308001497186517?_x_tr_sl=en&_x_tr_tl=pl&_x_tr_hl=en -> 167296 B
+[err] https://x-com.translate.goog/naumov_0/status/2137308001497186517/with_replies?_x_tr_sl=en&_x_tr_tl=p: HTTP Error 404: Not Found
+[err] https://nitter.private.coffee/naumov_0/status/2137308001497186517: HTTP Error 429: Too Many Requests
+[err] https://nitter.dark.engineer/naumov_0/status/2137308001497186517: <urlopen error [Errno -2] Name or service not known>
+[err] https://nitter.foobar.vip/naumov_0/status/2137308001497186517: <urlopen error [Errno -5] No address associated with hostname>
+[err] https://nitter.mstdn.social/naumov_0/status/2137308001497186517: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'nitter.mstdn.social'. (_ssl.c:1011)>
+[err] https://nitter.tedomum.net/naumov_0/status/2137308001497186517: HTTP Error 404: Not Found
+[err] https://nitter.owacon.moe/naumov_0/status/2137308001497186517: <urlopen error [Errno -2] Name or service not known>
+[ok] https://nitter.vxempire.xyz/naumov_0/status/2137308001497186517 -> 516 B
+[err] https://nitter.pussthecat.org/naumov_0/status/2137308001497186517: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'nitter.pussthecat.org'. (_ssl.c:1011)>
+[err] https://nitter.drgnz.club/naumov_0/status/2137308001497186517: <urlopen error [Errno -2] Name or service not known>
+[err] https://nitter.eastyang.top/naumov_0/status/2137308001497186517: <urlopen error [Errno -2] Name or service not known>
+[err] https://nitter.in.projectsegfau.lt/naumov_0/status/2137308001497186517: <urlopen error [Errno 101] Network is unreachable>
+[err] https://nitter.oisan.ca/naumov_0/status/2137308001497186517: <urlopen error [Errno -2] Name or service not known>
+[err] https://nitter.haider.name/naumov_0/status/2137308001497186517: <urlopen error [Errno -2] Name or service not known>
+[err] https://nitter.sergiocarlos.net/naumov_0/status/2137308001497186517: <urlopen error [Errno -2] Name or service not known>
+[err] https://nitter.namazso.eu/naumov_0/status/2137308001497186517: <urlopen error [Errno -5] No address associated with hostname>
+[err] https://nitter.hyperreal.coffee/naumov_0/status/2137308001497186517: <urlopen error [Errno -5] No address associated with hostname>
+[err] https://nitter.baczek.me/naumov_0/status/2137308001497186517: <urlopen error [Errno -2] Name or service not known>
+[err] https://nitter.lunar.icu/naumov_0/status/2137308001497186517: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)>
+[err] https://nitter.metaljoint.com/naumov_0/status/2137308001497186517: HTTP Error 403: Forbidden
+[err] https://nitter.sneed.cafe/naumov_0/status/2137308001497186517: <urlopen error [Errno -2] Name or service not known>
+[err] https://nitter.privacydev.net/naumov_0/status/2137308001497186517: <urlopen error [Errno 111] Connection refused>
+nitter_ok: []
+[ok] https://www.bing.com/search?q=site%3Ax.com+%222137308001497186517%22&count=50 -> 115713 B
+[ok] https://html.duckduckgo.com/html/?q=site%3Atwitter.com+naumov_0+%22processor%22 -> 15281 B
+[ok] https://www.bing.com/search?q=%22naumov_0%22+processor+%22CVA6%22+OR+%22Astra%22+OR+%22Opus%22 -> 119930 B
+[err] https://rsshub.app/twitter/status/2137308001497186517: HTTP Error 404: Not Found
+[err] https://rsshub.rssforever.com/twitter/status/2137308001497186517: HTTP Error 503: Service Unavailable
+[err] https://rsshub.ktachibana.party/twitter/status/2137308001497186517: HTTP Error 404: Not Found

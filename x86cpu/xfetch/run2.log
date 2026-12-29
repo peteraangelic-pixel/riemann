@@ -1,0 +1,23 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[err] https://cdn.syndication.twimg.com/tweet-result?id=2137308001497186517&token=56iju8v6rp734x: HTTP Error 403: Forbidden
+[err] https://cdn.syndication.twimg.com/tweet-result?id=2137308001497186517&lang=en: HTTP Error 403: Forbidden
+[err] https://www.sotwe.com/twitter/naumov_0/status/2137308001497186517: HTTP Error 403: Forbidden
+[err] https://www.twstalker.com/naumov_0/status/2137308001497186517: HTTP Error 403: Forbidden
+[err] https://xcancel.com/naumov_0/status/2137308001497186517: HTTP Error 451: 
+[ok] https://threadreaderapp.com/thread/2137308001497186517.html -> 17488 B
+[ok] https://fxtwitter.com/naumov_0/status/2137308001497186517 -> 17149 B
+[ok] https://cdn.syndication.twimg.com/timeline/profile?screen_name=naumov_0 -> 0 B
+[ok] https://api.fxtwitter.com/naumov_0/status/2137308001497186517/replies -> 6207 B
+[ok] https://api.fxtwitter.com/naumov_0/status/2137308001497186517/quotes -> 6207 B
+[ok] https://api.fxtwitter.com/status/2137308001497186517 -> 6207 B
+[ok] https://video.twimg.com/amplify_video/2137307517302579200/vid/avc1/720x900/dkGcSa1iXqVbhIm -> 3256435 B
+[ok] https://pbs.twimg.com/amplify_video_thumb/2137307517302579200/img/MllcqxQeTLQOtHpy.jpg -> 166253 B
+
+=== SUMMARY ===
+{
+  "x_articles": 0,
+  "playwright": "OK",
+  "ffmpeg_rc": 0,
+  "frames": 13,
+  "transcript": "FAIL open() got an unexpected keyword argument 'metadata_errors'"
+}

@@ -2,7 +2,7 @@
   "oembed_author": "Aleksei Naumov",
   "oembed_html": "<blockquote class=\"twitter-tweet\"><p lang=\"en\" dir=\"ltr\">I gave Claude Opus 5.6 and GPT-6.3 Astra a chip task like the one in OpenAI&#39;s GPT-Ada release: design a 64-bit processor from scratch. Same prompt, both at high effort.<br><br>Astra took 43 minutes and cost $8.78. Opus took all 24 hours and cost $96.67.<br><br>Here&#39;s the one I&#39;d use. <a href=\"https://t.co/ofhQXdotAv\">pic.twitter.com/ofhQXdotAv</a></p>&mdash; Aleksei Naumov (@naumov_0) <a href=\"https://x.com/naumov_0/status/2137308001497186517?ref_src=twsrc%5Etfw\">December 27, 2026</a></blockquote>\n\n",
   "syndication": "FAIL HTTP Error 403: Forbidden",
-  "jina_len": 928,
+  "jina": "FAIL HTTP Error 401: Unauthorized",
   "api_text": "I gave Claude Opus 5.6 and GPT-6.3 Astra a chip task like the one in OpenAI's GPT-Ada release: design a 64-bit processor from scratch. Same prompt, both at high effort.\n\nAstra took 43 minutes and cost $8.78. Opus took all 24 hours and cost $96.67.\n\nHere's the one I'd use.",
   "playwright": "FAIL No module named 'playwright'"
 }

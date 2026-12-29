@@ -1,0 +1,15 @@
+[ok] 50_guest.json (37 B)
+[ok] guest_token
+[ok] 60_bing.html (118010 B)
+[ok] 61_ddg.html (15267 B)
+[ok] 62_bing2.html (119770 B)
+[ok] 70_video_720p.mp4 (3256435 B)
+[ok] 71_thumb.jpg (166253 B)
+
+=== SUMMARY ===
+{
+  "guest_api": "FAIL HTTP Error 403: Forbidden",
+  "ffmpeg_frames_rc": 0,
+  "frames": 13,
+  "video": "FAIL open() got an unexpected keyword argument 'metadata_errors'"
+}

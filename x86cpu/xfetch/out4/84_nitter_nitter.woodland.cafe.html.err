@@ -1,2 +1,2 @@
 https://nitter.woodland.cafe/naumov_0/status/2137308001497186517
-URLError: <urlopen error timed out>
+URLError: <urlopen error [Errno 111] Connection refused>

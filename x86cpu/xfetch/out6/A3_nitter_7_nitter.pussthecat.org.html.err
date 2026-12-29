@@ -1,0 +1,2 @@
+https://nitter.pussthecat.org/naumov_0/status/2137308001497186517
+URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'nitter.pussthecat.org'. (_ssl.c:1011)>
