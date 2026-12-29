@@ -9,8 +9,20 @@ UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/131.0.0.0 Safari/537.36")
 BASE = "https://xp0.dev/internal/electronics/"
 
-def get(url, dest=None, timeout=120, binary=False):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+HDRS = {
+    "User-Agent": UA,
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://xp0.dev/electronics/",
+    "Sec-Fetch-Dest": "document", "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "same-origin", "Sec-Fetch-User": "?1",
+    "Upgrade-Insecure-Requests": "1",
+}
+
+def get(url, dest=None, timeout=120, binary=False, accept=None):
+    h = dict(HDRS)
+    if accept: h["Accept"] = accept
+    req = urllib.request.Request(url, headers=h)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             data = r.read()
@@ -22,7 +34,7 @@ def get(url, dest=None, timeout=120, binary=False):
         if dest: (OUT / (dest + ".err")).write_text(f"{url}\n{type(e).__name__}: {e}\n")
         return None
 
-idx = get(BASE + "index.json", "index.json")
+idx = get(BASE + "index.json", "index.json", accept="application/json") or get(BASE + "index.json?x=1", "index2.json", accept="application/json")
 if idx:
     try:
         j = json.loads(idx)
