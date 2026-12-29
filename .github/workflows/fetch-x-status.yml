@@ -23,9 +23,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Playwright and Chromium
+      - name: Install Playwright Python package
         run: |
+          set -euxo pipefail
+          python --version
+          python -m pip --version
           python -m pip install --disable-pip-version-check playwright==1.51.0
+
+      - name: Install Chromium and its system dependencies
+        run: |
+          set -euxo pipefail
           python -m playwright install --with-deps chromium
 
       - name: Open the status page in Chromium
