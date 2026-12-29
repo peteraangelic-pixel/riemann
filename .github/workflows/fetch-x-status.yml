@@ -1,72 +1,172 @@
-name: fetch-x-status
+name: browse-x-status
 
-# Manual, read-only retrieval of the user-supplied public status URL.
-# The response is data only: this workflow never executes links or commands
-# found in it. No repository checkout or secrets are needed.
+# Open the supplied public URL in a real Chromium browser on a GitHub-hosted
+# runner. The page is treated as untrusted data: no links or commands from it
+# are executed by this workflow, and no repository secrets are used.
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - arena/8e08f418-riemann
+    paths:
+      - .github/workflows/fetch-x-status.yml
 
 permissions:
-  actions: write
   contents: read
 
 jobs:
-  fetch:
+  browse:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
-      - name: Fetch the public status page
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright and Chromium
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.51.0
+          python -m playwright install --with-deps chromium
+
+      - name: Open the status page in Chromium
         env:
           STATUS_URL: "https://x.com/naumov_0/status/2137308001497186517?s=19"
         run: |
-          python3 - <<'PY'
+          python - <<'PY'
+          import json
           import os
-          import urllib.error
-          import urllib.request
+          import traceback
+          from pathlib import Path
+
+          from playwright.sync_api import sync_playwright
 
           url = os.environ["STATUS_URL"]
-          request = urllib.request.Request(
-              url,
-              headers={
-                  "User-Agent": "Mozilla/5.0 (compatible; public-status-reader/1.0)",
-                  "Accept": "text/html,application/xhtml+xml",
-              },
-          )
-          final_url = url
-          try:
-              with urllib.request.urlopen(request, timeout=45) as response:
-                  status = response.status
-                  final_url = response.geturl()
-                  body = response.read(2_000_000)
-          except urllib.error.HTTPError as error:
-              status = error.code
-              final_url = error.geturl()
-              try:
-                  body = error.read(2_000_000)
-              except Exception:
-                  body = b""
-          except Exception as error:
-              status = "ERROR"
-              body = (type(error).__name__ + ": " + str(error)).encode(
-                  "utf-8", errors="replace"
-              )
+          result = {
+              "requested_url": url,
+              "browser": "Chromium via Playwright",
+              "http_status": None,
+              "final_url": None,
+              "title": None,
+              "error": None,
+              "responses": [],
+              "request_failures": [],
+          }
+          html = ""
+          body_text = ""
+          screenshot_saved = False
 
-          with open("x_status_body.html", "wb") as output:
-              output.write(body)
-          with open("x_status_result.txt", "w", encoding="utf-8") as output:
-              output.write("requested_url=" + url + "\n")
-              output.write("final_url=" + final_url + "\n")
-              output.write("http_status=" + str(status) + "\n")
-              output.write("body_bytes=" + str(len(body)) + "\n")
-          print(open("x_status_result.txt", encoding="utf-8").read(), end="")
+          def capture_page(page):
+              nonlocal_html = page.content()
+              nonlocal_text = page.locator("body").inner_text(timeout=10000)
+              return nonlocal_html, nonlocal_text
+
+          try:
+              with sync_playwright() as playwright:
+                  browser = playwright.chromium.launch(
+                      headless=True,
+                      args=["--no-sandbox", "--disable-dev-shm-usage"],
+                  )
+                  context = browser.new_context(
+                      viewport={"width": 1440, "height": 1000},
+                      locale="en-US",
+                      user_agent=(
+                          "Mozilla/5.0 (X11; Linux x86_64) "
+                          "AppleWebKit/537.36 (KHTML, like Gecko) "
+                          "Chrome/134.0.0.0 Safari/537.36"
+                      ),
+                  )
+                  page = context.new_page()
+
+                  def on_response(response):
+                      if len(result["responses"]) < 200:
+                          result["responses"].append({
+                              "status": response.status,
+                              "url": response.url[:1000],
+                          })
+
+                  def on_request_failed(request):
+                      if len(result["request_failures"]) < 100:
+                          result["request_failures"].append({
+                              "url": request.url[:1000],
+                              "failure": request.failure,
+                          })
+
+                  page.on("response", on_response)
+                  page.on("requestfailed", on_request_failed)
+                  try:
+                      response = page.goto(
+                          url, wait_until="domcontentloaded", timeout=60000
+                      )
+                      result["http_status"] = response.status if response else None
+                      result["final_url"] = page.url
+                      # Give X time to render the status and its reply stream.
+                      page.wait_for_timeout(20000)
+                      for _ in range(8):
+                          page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                          page.wait_for_timeout(2000)
+                      result["final_url"] = page.url
+                      result["title"] = page.title()
+                      html, body_text = capture_page(page)
+                      page.screenshot(path="x_status_browser.png", full_page=True)
+                      screenshot_saved = True
+                  except Exception as error:
+                      result["error"] = f"{type(error).__name__}: {error}"
+                      # A timeout can still leave a useful rendered page.
+                      try:
+                          html, body_text = capture_page(page)
+                          result["final_url"] = page.url
+                          result["title"] = page.title()
+                          page.screenshot(path="x_status_browser.png", full_page=True)
+                          screenshot_saved = True
+                      except Exception:
+                          pass
+                  browser.close()
+          except Exception as error:
+              result["error"] = f"{type(error).__name__}: {error}"
+              result["traceback"] = traceback.format_exc()
+
+          Path("x_status_browser.html").write_text(
+              html[:20000000], encoding="utf-8"
+          )
+          Path("x_status_browser.txt").write_text(
+              body_text[:5000000], encoding="utf-8"
+          )
+          result["html_bytes"] = len(html.encode("utf-8"))
+          result["body_text_characters"] = len(body_text)
+          result["screenshot_saved"] = screenshot_saved
+          Path("x_status_browser_result.json").write_text(
+              json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
+          )
+          Path("x_status_browser_result.txt").write_text(
+              "\n".join(
+                  f"{key}={value}"
+                  for key, value in result.items()
+                  if key not in {"responses", "request_failures", "traceback"}
+              ),
+              encoding="utf-8",
+          )
+          # Do not print page text or follow anything found on the page.
+          print(json.dumps({
+              "http_status": result["http_status"],
+              "final_url": result["final_url"],
+              "title": result["title"],
+              "error": result["error"],
+              "html_bytes": result["html_bytes"],
+              "body_text_characters": result["body_text_characters"],
+              "screenshot_saved": screenshot_saved,
+          }, ensure_ascii=False, indent=2))
           PY
 
-      - name: Save the response for inspection
+      - name: Save browser output for inspection
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: x-status-response
+          name: x-status-browser-output
           path: |
-            x_status_result.txt
-            x_status_body.html
-          if-no-files-found: error
+            x_status_browser_result.txt
+            x_status_browser_result.json
+            x_status_browser.html
+            x_status_browser.txt
+            x_status_browser.png
+          if-no-files-found: warn
+          retention-days: 7
