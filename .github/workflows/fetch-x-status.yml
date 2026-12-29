@@ -30,10 +30,20 @@ jobs:
           python -m pip --version
           python -m pip install --disable-pip-version-check playwright==1.51.0
 
-      - name: Install Chromium and its system dependencies
+      - name: Locate a system browser or install Chromium
         run: |
-          set -euxo pipefail
-          python -m playwright install --with-deps chromium
+          set -euo pipefail
+          if command -v google-chrome >/dev/null 2>&1; then
+            echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          elif command -v chromium >/dev/null 2>&1; then
+            echo "CHROME_PATH=$(command -v chromium)" >> "$GITHUB_ENV"
+          elif command -v chromium-browser >/dev/null 2>&1; then
+            echo "CHROME_PATH=$(command -v chromium-browser)" >> "$GITHUB_ENV"
+          else
+            echo "No system Chrome/Chromium found; installing Playwright Chromium"
+            python -m playwright install chromium
+            echo "CHROME_PATH=" >> "$GITHUB_ENV"
+          fi
 
       - name: Open the status page in Chromium
         env:
@@ -51,6 +61,7 @@ jobs:
           result = {
               "requested_url": url,
               "browser": "Chromium via Playwright",
+              "executable_path": os.environ.get("CHROME_PATH") or "Playwright bundled Chromium",
               "http_status": None,
               "final_url": None,
               "title": None,
@@ -70,6 +81,7 @@ jobs:
           try:
               with sync_playwright() as playwright:
                   browser = playwright.chromium.launch(
+                      executable_path=os.environ.get("CHROME_PATH") or None,
                       headless=True,
                       args=["--no-sandbox", "--disable-dev-shm-usage"],
                   )
