@@ -1,0 +1,61 @@
+======================================================================
+SYMULACJA: 'BECZKA Z CIECZYM CO2 NAD OGNIEM'  (model rzędu wielkości)
+======================================================================
+
+1) TERMODYNAMIKA ZRZUTU (200 L ciekłego CO2)
+   masa CO2                :  154.0 kg
+   objętość gazu @25°C     :   85.6 m^3  (~85,599 L)
+   --> UWAGA: to ~428 x więcej niż 200 L; nie 'kilkaset litrów'
+   est. spadek T (Joule-Th):  61.6 K  ->   -41.6 °C (przed suchym lodem)
+   realnie: suchy lód @ -78.5 °C + gaz ok. -40 °C
+   gestosc zimnej chmury   :  2.30 kg/m^3  (powietrze 1.18)
+
+2) CZY POLECI W GÓRĘ, CZY W DÓŁ? (pływalność)
+   g' zimnej chmury  : +9.27 m/s^2  (DODATNIA=gestsza => TONIE / OTACZA)
+   g' ciepłego CO2   : +5.10 m/s^2  (też dodatnia => nadal tonie)
+   predk. opadania   : 1.11 m/s (grudka ~5 cm)
+   WNIOSEK: CO2 z ciekłego zrzutu NIE unosi się w górę - jest
+            zimny i cięższy od powietrza, więc opada i tworzy
+            dywan przy ziemi (dokładnie to, co dusi ogień).
+            W górę niesie go TYLKO silny pióropusz konwekcyjny
+            ognia (entrainment) - ta część jest 'tracona'.
+
+3) OTWARTY POŻAR LASU - prąd grawitacyjny gęstej chmury
+   V chmury (zimna)  : 43.5 m^3   g' = 9.27
+     t[s]     R[m]    h[cm]
+        1      5.1     53.1
+        2      7.2     26.5
+        3      8.8     17.7
+        5     11.4     10.6
+       10     16.2      5.3
+       20     22.8      2.7
+       30     28.0      1.8
+       60     39.6      0.9
+
+   Porównanie z wiatrem (czas 'wymycia' warstwy = R / u):
+   u=1 m/s -> warstwa przetrwa ok.  28.0 s (do R@30s)
+   u=2 m/s -> warstwa przetrwa ok.  14.0 s (do R@30s)
+   u=5 m/s -> warstwa przetrwa ok.   5.6 s (do R@30s)
+
+4) ZAMKNIĘTE POMIESZCZENIE - mieszanie, spadek O2
+     V[m^3]   CO2[%]    O2[%]
+         25     77.4      4.7
+         50     63.1      7.7
+        100     46.1     11.3
+        165     34.2     13.8
+        250     25.5     15.6
+        340     20.1     16.7
+        500     14.6     17.8
+       1000      7.9     19.3
+
+   Granica 34% CO2 (pow.ognisko) : pomieszczenie <= ~165 m^3
+   Granica 20% CO2 (otw.płomień) : pomieszczenie <= ~340 m^3
+   Granica 75% CO2 (głębokie)     : pomieszczenie <= ~25 m^3
+
+PODSUMOWANIE:
+  * Budynek/mała zamknięta przestrzeń: 200 L CO2 działa świetnie
+    (dusi O2, brak pozostałości) - to znane systemy 'total flooding'.
+  * Otwarty las: 80-170 m^3 gazu to KROPLA wobec pióropusza;
+    chmura opada i dusi LOKALNIE przez kilka-kilkanaście sekund,
+    po czym wiatr/entrainment ją rozmywa -> ryzyko RE-IGNITION.
+    To główny 'ślepy punkt' pomysłu (skala + brak ochrony rezydualnej).

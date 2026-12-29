@@ -1,0 +1,17 @@
+[package]
+name = "fire_mc"
+version = "0.1.0"
+edition = "2021"
+description = "Monte Carlo deszczu granulek suchego lodu nad pozarem (rayon + C ABI dla Pythona)"
+
+[lib]
+name = "fire_mc"
+crate-type = ["cdylib"]
+
+[dependencies]
+rayon = "1.10"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = true

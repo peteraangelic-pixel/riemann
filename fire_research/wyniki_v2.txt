@@ -1,0 +1,22 @@
+backend=mp N=30000 time=0.80
+M=154kg R=10m {'mean_crown_frac': 0.11920763734042934, 'o2_ground': 0.19372892615894355, 'o2_crown': 0.20764263477126996, 'P_ext_ground': 0.0, 'P_ext_crown': 0.0}
+M=500kg R=10m {'mean_crown_frac': 0.11915217882604223, 'o2_ground': 0.18317980498328604, 'o2_crown': 0.20466239388008245, 'P_ext_ground': 0.0, 'P_ext_crown': 0.0}
+M=1000kg R=10m {'mean_crown_frac': 0.11926262670406358, 'o2_ground': 0.17448512680655334, 'o2_crown': 0.20050087507222394, 'P_ext_ground': 0.0, 'P_ext_crown': 0.0}
+M=2000kg R=10m {'mean_crown_frac': 0.11919601249527742, 'o2_ground': 0.1635867142283519, 'o2_crown': 0.19274313852611752, 'P_ext_ground': 0.2322, 'P_ext_crown': 0.0}
+M=5000kg R=10m {'mean_crown_frac': 0.11939032981368206, 'o2_ground': 0.14605939985945088, 'o2_crown': 0.1729799515816433, 'P_ext_ground': 0.5934666666666667, 'P_ext_crown': 0.0263}
+M=10000kg R=10m {'mean_crown_frac': 0.1193586910806083, 'o2_ground': 0.13065050150509105, 'o2_crown': 0.14823855328747937, 'P_ext_ground': 0.7763, 'P_ext_crown': 0.5268666666666667}
+M=20000kg R=10m {'mean_crown_frac': 0.11943378381603244, 'o2_ground': 0.11390362318194384, 'o2_crown': 0.1161360457420885, 'P_ext_ground': 0.9100333333333334, 'P_ext_crown': 0.9515666666666667}
+M=154kg R=25m {'mean_crown_frac': 0.1187191356853003, 'o2_ground': 0.19369468425874606, 'o2_crown': 0.20878065218804145, 'P_ext_ground': 0.0, 'P_ext_crown': 0.0}
+M=500kg R=25m {'mean_crown_frac': 0.11982238523468838, 'o2_ground': 0.18327818725596562, 'o2_crown': 0.20828880879879336, 'P_ext_ground': 0.0, 'P_ext_crown': 0.0}
+M=1000kg R=25m {'mean_crown_frac': 0.11914548117257515, 'o2_ground': 0.17455796127727713, 'o2_crown': 0.2075864315368665, 'P_ext_ground': 0.0, 'P_ext_crown': 0.0}
+M=2000kg R=25m {'mean_crown_frac': 0.11920178191623863, 'o2_ground': 0.1636462801309702, 'o2_crown': 0.2061985851692067, 'P_ext_ground': 0.2349, 'P_ext_crown': 0.0}
+M=5000kg R=25m {'mean_crown_frac': 0.11943930636143901, 'o2_ground': 0.14619508240968945, 'o2_crown': 0.20215300892501076, 'P_ext_ground': 0.5909666666666666, 'P_ext_crown': 0.0}
+M=10000kg R=25m {'mean_crown_frac': 0.11897484821749751, 'o2_ground': 0.13055216506155679, 'o2_crown': 0.1958062179209887, 'P_ext_ground': 0.7804666666666666, 'P_ext_crown': 0.0}
+M=20000kg R=25m {'mean_crown_frac': 0.11890466473764233, 'o2_ground': 0.11358973805296413, 'o2_crown': 0.18424804343186857, 'P_ext_ground': 0.9111333333333334, 'P_ext_crown': 0.0}
+M=154kg R=50m {'mean_crown_frac': 0.11886920744114268, 'o2_ground': 0.19369311114000612, 'o2_crown': 0.20894496795800305, 'P_ext_ground': 0.0, 'P_ext_crown': 0.0}
+M=500kg R=50m {'mean_crown_frac': 0.11908545570593519, 'o2_ground': 0.183096335499284, 'o2_crown': 0.2088216607991884, 'P_ext_ground': 0.0, 'P_ext_crown': 0.0}
+M=1000kg R=50m {'mean_crown_frac': 0.11885641913781313, 'o2_ground': 0.17442702643281602, 'o2_crown': 0.20864426940281564, 'P_ext_ground': 0.0, 'P_ext_crown': 0.0}
+M=2000kg R=50m {'mean_crown_frac': 0.11910628328499671, 'o2_ground': 0.16368283536525075, 'o2_crown': 0.20829228357387866, 'P_ext_ground': 0.2297, 'P_ext_crown': 0.0}
+M=5000kg R=50m {'mean_crown_frac': 0.11930401735358638, 'o2_ground': 0.14613006224312716, 'o2_crown': 0.20724016844485935, 'P_ext_ground': 0.5926, 'P_ext_crown': 0.0}
+M=10000kg R=50m {'mean_crown_frac': 0.11901670237542013, 'o2_ground': 0.13039996934275636, 'o2_crown': 0.2054956742454685, 'P_ext_ground': 0.7806333333333333, 'P_ext_crown': 0.0}
+M=20000kg R=50m {'mean_crown_frac': 0.11900281142880492, 'o2_ground': 0.11367529938051725, 'o2_crown': 0.2021402017869158, 'P_ext_ground': 0.9096666666666666, 'P_ext_crown': 0.0}

@@ -1,0 +1,67 @@
+name: fire-sim
+
+# Kompilacja i uruchomienie symulacji Monte Carlo w Rust (rayon) na GitHub Actions
+# (publiczne repo => darmowe minuty runnera, 2 vCPU / 7 GB).
+#
+# Uruchomienie: push na branch sesji, zmieniajacy pliki w fire_research/
+# albo recznie: Actions -> fire-sim -> Run workflow (po wejsciu na domyslny branch).
+
+on:
+  push:
+    branches: ["arena/a063df9f-riemann"]
+    paths:
+      - "fire_research/rust/**"
+      - "fire_research/sim_ffi.py"
+      - "fire_research/symulacja_v2.py"
+      - ".github/workflows/fire-sim.yml"
+  workflow_dispatch:
+    inputs:
+      N:
+        description: "realizacji Monte Carlo na komorke siatki"
+        required: false
+        default: "1000000"
+
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            fire_research/rust/target
+          key: fire-sim-${{ runner.os }}-${{ hashFiles('fire_research/rust/Cargo.toml') }}
+
+      - name: Build (release, LTO)
+        working-directory: fire_research/rust
+        run: cargo build --release
+
+      - name: Unit tests
+        working-directory: fire_research/rust
+        run: cargo test --release
+
+      - name: Run simulation (Rust/rayon via ctypes)
+        working-directory: fire_research
+        run: |
+          N="${{ inputs.N }}"
+          N="${N:-1000000}"
+          python3 sim_ffi.py --backend rust --N "$N" 2>&1 | tee sim_run.log
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fire-sim-results
+          path: |
+            fire_research/rust/target/release/libfire_mc.so
+            fire_research/wyniki_v2.txt
+            fire_research/sim_run.log
+          if-no-files-found: warn
