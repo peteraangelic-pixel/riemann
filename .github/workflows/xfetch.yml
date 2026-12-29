@@ -64,8 +64,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd x86cpu/xfetch
-          python dl_artifacts.py 2>&1 | tee run5a.log || true
-          python fetch5.py 2>&1 | tee run5b.log || true
+          echo "START $(date -u) python=$(command -v python) python3=$(command -v python3) GH_TOKEN_len=${#GH_TOKEN}" > run5a.log
+          python dl_artifacts.py >> run5a.log 2>&1 || echo "dl_artifacts rc=$?" >> run5a.log
+          python fetch5.py > run5b.log 2>&1 || echo "fetch5 rc=$?" >> run5b.log
+          echo "END $(date -u)" >> run5a.log
+          ls -la out5 out6 >> run5a.log 2>&1 || true
 
       - name: Podsumowanie do logu
         run: |
@@ -79,7 +82,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add x86cpu/xfetch/out x86cpu/xfetch/out2 x86cpu/xfetch/out3 x86cpu/xfetch/out4
+          git add x86cpu/xfetch/out x86cpu/xfetch/out2 x86cpu/xfetch/out3 x86cpu/xfetch/out4 x86cpu/xfetch/out5 x86cpu/xfetch/out6 x86cpu/xfetch/*.log 2>/dev/null || true
           # surowe wideo zostaje poza gitem (artefakt binarny); klatki i tekst tak
           git reset -q x86cpu/xfetch/out2/40_video_720p.mp4 x86cpu/xfetch/out3/70_video_720p.mp4 2>/dev/null || true
           printf 'x86cpu/xfetch/out2/40_video_720p.mp4\nx86cpu/xfetch/out3/70_video_720p.mp4\n' >> .gitignore
