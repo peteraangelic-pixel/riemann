@@ -82,7 +82,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add x86cpu/xfetch/out x86cpu/xfetch/out2 x86cpu/xfetch/out3 x86cpu/xfetch/out4 x86cpu/xfetch/out5 x86cpu/xfetch/out6 x86cpu/xfetch/*.log 2>/dev/null || true
+          git add x86cpu/xfetch/out x86cpu/xfetch/out2 x86cpu/xfetch/out3 x86cpu/xfetch/out4 x86cpu/xfetch/out5 x86cpu/xfetch/out6 x86cpu/xfetch/out7 x86cpu/xfetch/*.log 2>/dev/null || true
           # surowe wideo zostaje poza gitem (artefakt binarny); klatki i tekst tak
           git reset -q x86cpu/xfetch/out2/40_video_720p.mp4 x86cpu/xfetch/out3/70_video_720p.mp4 2>/dev/null || true
           printf 'x86cpu/xfetch/out2/40_video_720p.mp4\nx86cpu/xfetch/out3/70_video_720p.mp4\n' >> .gitignore
