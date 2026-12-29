@@ -68,6 +68,8 @@ jobs:
               "error": None,
               "responses": [],
               "request_failures": [],
+              "see_all_replies_clicked": False,
+              "see_all_replies_error": None,
           }
           html = ""
           body_text = ""
@@ -123,6 +125,17 @@ jobs:
                       for _ in range(8):
                           page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
                           page.wait_for_timeout(2000)
+                      try:
+                          see_all = page.get_by_text("See all the replies", exact=False).first
+                          if see_all.is_visible(timeout=2000):
+                              see_all.click(timeout=5000)
+                              page.wait_for_timeout(15000)
+                              for _ in range(8):
+                                  page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                                  page.wait_for_timeout(2000)
+                              result["see_all_replies_clicked"] = True
+                      except Exception as error:
+                          result["see_all_replies_error"] = f"{type(error).__name__}: {error}"
                       result["final_url"] = page.url
                       result["title"] = page.title()
                       html, body_text = capture_page(page)
@@ -194,6 +207,7 @@ jobs:
           keys = (
               "http_status", "final_url", "title", "error", "executable_path",
               "html_bytes", "body_text_characters", "screenshot_saved",
+              "see_all_replies_clicked", "see_all_replies_error",
           )
           metadata = {key: result.get(key) for key in keys}
 
