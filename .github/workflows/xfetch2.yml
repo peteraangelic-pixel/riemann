@@ -1,0 +1,38 @@
+name: xfetch2
+
+# Lekki workflow tylko do pobierania danych xp0.dev (bez przegladarki/whisper).
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/030d5856-riemann
+    paths:
+      - .github/workflows/xfetch2.yml
+      - x86cpu/xfetch/fetch8.py
+
+permissions:
+  contents: write
+
+jobs:
+  xp0:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pobierz xp0.dev /internal/electronics
+        run: |
+          cd x86cpu/xfetch
+          python fetch8.py > run8b.log 2>&1 || echo "rc=$?" >> run8b.log
+          cat run8b.log
+      - name: Zapisz do repo
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          printf 'x86cpu/xfetch/out9/*.zip\n' >> .gitignore
+          git add x86cpu/xfetch/out9 x86cpu/xfetch/run8b.log .gitignore 2>/dev/null || true
+          git commit -m "xfetch2: dane xp0.dev electronics [skip ci]" || echo "nic"
+          git push origin HEAD:arena/030d5856-riemann

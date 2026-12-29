@@ -42,10 +42,13 @@ if idx:
                 d = get(BASE + cand, f"task_{tid}_" + cand.replace("/", "_"))
                 if d and d.strip().startswith("{"):
                     break
-            # zip z projektem (projekt procesora!)
-            z = get(BASE + f"{tid}.zip", f"{tid}.zip", binary=True)
-            if z and len(z) < 30_000_000:
+            # zip z projektem (projekt procesora!) - tylko male, bez wieszania
+            z = get(BASE + f"{tid}.zip", f"{tid}.zip", timeout=45, binary=True)
+            if z and len(z) < 5_000_000:
                 print("zip saved", tid, len(z))
+            elif z:
+                print("zip za duzy, pomijam:", tid, len(z))
+                (OUT / f"{tid}.zip").unlink(missing_ok=True)
         # runs (wyniki modeli)
         (OUT / "runs_raw.json").write_text(json.dumps(runs, indent=1, ensure_ascii=False)[:2_000_000])
     except Exception as e:
