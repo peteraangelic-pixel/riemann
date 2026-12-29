@@ -1,68 +1,63 @@
 #!/usr/bin/env python3
-"""Runda 8: xp0.dev /internal/electronics/index.json + szczegoly taskow 'chip'
-(64-bit processor) + ew. zip z projektem. Wyniki do ./out9/."""
-import json, pathlib, urllib.request
+"""Runda 8b: xp0.dev przez prawdziwy Chromium (Playwright) - przechwytujemy
+ odpowiedzi /internal/electronics/*.json oraz strony taskow. Wyniki do ./out9/."""
+import json, pathlib, re, sys
 
 OUT = pathlib.Path(__file__).parent / "out9"
 OUT.mkdir(exist_ok=True)
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/131.0.0.0 Safari/537.36")
-BASE = "https://xp0.dev/internal/electronics/"
 
-HDRS = {
-    "User-Agent": UA,
-    "Accept": "application/json, text/plain, */*",
-    "Accept-Language": "en-US,en;q=0.9",
-    "Referer": "https://xp0.dev/electronics/",
-    "Sec-Fetch-Dest": "document", "Sec-Fetch-Mode": "navigate",
-    "Sec-Fetch-Site": "same-origin", "Sec-Fetch-User": "?1",
-    "Upgrade-Insecure-Requests": "1",
-}
+def main():
+    from playwright.sync_api import sync_playwright
+    captured = {}
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+        ctx = browser.new_context(user_agent=UA, viewport={"width": 1400, "height": 2000}, locale="en-US")
+        page = ctx.new_page()
 
-def get(url, dest=None, timeout=120, binary=False, accept=None):
-    h = dict(HDRS)
-    if accept: h["Accept"] = accept
-    req = urllib.request.Request(url, headers=h)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            data = r.read()
-        print(f"[ok] {url} -> {len(data)} B")
-        if dest: (OUT / dest).write_bytes(data)
-        return data if binary else data.decode("utf-8", "replace")
-    except Exception as e:
-        print(f"[err] {url}: {e}")
-        if dest: (OUT / (dest + ".err")).write_text(f"{url}\n{type(e).__name__}: {e}\n")
-        return None
+        def on_response(resp):
+            u = resp.url
+            if "/internal/" in u or u.endswith(".json"):
+                try:
+                    body = resp.body()
+                    captured[u] = body
+                    print(f"[net] {resp.status} {u} -> {len(body)} B")
+                except Exception as e:
+                    print(f"[net-err] {u}: {e}")
 
-idx = get(BASE + "index.json", "index.json", accept="application/json") or get(BASE + "index.json?x=1", "index2.json", accept="application/json")
-if idx:
-    try:
-        j = json.loads(idx)
-        tasks = j.get("tasks") or {}
-        runs = j.get("runs") or {}
-        print("tasks:", len(tasks), "runs:", len(runs))
-        summary = []
-        for tid, t in tasks.items():
-            if isinstance(t, dict):
-                summary.append({k: t.get(k) for k in ("id","name","area","bytes","description","title") if k in t})
-        (OUT / "tasks_summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False))
-        chip = [t for t in tasks.values() if isinstance(t, dict) and t.get("area") == "chip"]
-        print("chip tasks:", [(t.get("id"), t.get("name"), t.get("bytes")) for t in chip])
-        for t in chip:
-            tid = t.get("id")
-            for cand in (f"{tid}.json", f"tasks/{tid}.json", f"{tid}/index.json"):
-                d = get(BASE + cand, f"task_{tid}_" + cand.replace("/", "_"))
-                if d and d.strip().startswith("{"):
+        page.on("response", on_response)
+        page.goto("https://xp0.dev/electronics/", wait_until="networkidle", timeout=90000)
+        page.wait_for_timeout(5000)
+        for _ in range(10):
+            page.mouse.wheel(0, 2500); page.wait_for_timeout(800)
+        page.wait_for_timeout(3000)
+        (OUT / "electronics_page.html").write_bytes(page.content().encode())
+        (OUT / "electronics_page.txt").write_text(page.inner_text("body"))
+
+        # znajdz linki do taskow chip
+        links = page.eval_on_selector_all("a[href*='/electronics/tasks/']", "els => els.map(e => e.href)")
+        print("task links:", links[:20])
+        for u in dict.fromkeys(links):
+            if "/chip" in u or "processor" in u.lower() or True:
+                try:
+                    page.goto(u, wait_until="networkidle", timeout=60000)
+                    page.wait_for_timeout(3000)
+                    slug = re.sub(r"[^A-Za-z0-9._-]+", "_", u)
+                    (OUT / f"task_{slug}.html").write_bytes(page.content().encode())
+                    (OUT / f"task_{slug}.txt").write_text(page.inner_text("body")[:200000])
+                except Exception as e:
+                    print(f"[task-err] {u}: {e}")
+                if len([k for k in captured]) > 40:
                     break
-            # zip z projektem (projekt procesora!) - tylko male, bez wieszania
-            z = get(BASE + f"{tid}.zip", f"{tid}.zip", timeout=45, binary=True)
-            if z and len(z) < 5_000_000:
-                print("zip saved", tid, len(z))
-            elif z:
-                print("zip za duzy, pomijam:", tid, len(z))
-                (OUT / f"{tid}.zip").unlink(missing_ok=True)
-        # runs (wyniki modeli)
-        (OUT / "runs_raw.json").write_text(json.dumps(runs, indent=1, ensure_ascii=False)[:2_000_000])
-    except Exception as e:
-        (OUT / "index_parse.err").write_text(f"{type(e).__name__}: {e}\n{idx[:500]}")
-print("done")
+        browser.close()
+
+    # zapisz przechwycone JSON-y
+    for u, body in captured.items():
+        name = re.sub(r"[^A-Za-z0-9._-]+", "_", u.replace("https://xp0.dev/", ""))
+        (OUT / f"net_{name}").write_bytes(body)
+    (OUT / "00_captured.json").write_text(json.dumps(sorted(captured), indent=1))
+    print("captured:", len(captured))
+
+if __name__ == "__main__":
+    main()

@@ -22,7 +22,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Pobierz xp0.dev /internal/electronics
+      - name: Playwright + Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Pobierz xp0.dev /internal/electronics (przegladarka)
         run: |
           cd x86cpu/xfetch
           python fetch8.py > run8b.log 2>&1 || echo "rc=$?" >> run8b.log
