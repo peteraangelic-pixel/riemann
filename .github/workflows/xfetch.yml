@@ -53,6 +53,11 @@ jobs:
           cd x86cpu/xfetch
           python fetch3.py 2>&1 | tee run3.log || true
 
+      - name: Runda 4 - Wayback/archive.today/mirrory Nitter, transkrypcja
+        run: |
+          cd x86cpu/xfetch
+          python fetch4.py 2>&1 | tee run4.log || true
+
       - name: Podsumowanie do logu
         run: |
           cd x86cpu/xfetch/out 2>/dev/null || exit 0
@@ -65,7 +70,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add x86cpu/xfetch/out x86cpu/xfetch/out2 x86cpu/xfetch/out3
+          git add x86cpu/xfetch/out x86cpu/xfetch/out2 x86cpu/xfetch/out3 x86cpu/xfetch/out4
           # surowe wideo zostaje poza gitem (artefakt binarny); klatki i tekst tak
           git reset -q x86cpu/xfetch/out2/40_video_720p.mp4 x86cpu/xfetch/out3/70_video_720p.mp4 2>/dev/null || true
           printf 'x86cpu/xfetch/out2/40_video_720p.mp4\nx86cpu/xfetch/out3/70_video_720p.mp4\n' >> .gitignore
