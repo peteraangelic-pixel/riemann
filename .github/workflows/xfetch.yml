@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   fetch:
@@ -57,6 +58,14 @@ jobs:
         run: |
           cd x86cpu/xfetch
           python fetch4.py 2>&1 | tee run4.log || true
+
+      - name: Runda 5 - artefakty z runow browse-x-status + translate.goog + nitter + wyszukiwarki
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd x86cpu/xfetch
+          python dl_artifacts.py 2>&1 | tee run5a.log || true
+          python fetch5.py 2>&1 | tee run5b.log || true
 
       - name: Podsumowanie do logu
         run: |
