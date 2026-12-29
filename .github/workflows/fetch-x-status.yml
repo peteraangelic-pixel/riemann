@@ -202,8 +202,8 @@ jobs:
               print(f"::notice title={title}::{value}")
 
           annotate("X browser result", json.dumps(metadata, ensure_ascii=False))
-          annotate("X visible text preview", body[:1500])
-          print(json.dumps({"metadata": metadata, "visible_text_preview": body[:1500]}, ensure_ascii=False, indent=2))
+          annotate("X visible text", body)
+          print(json.dumps({"metadata": metadata, "visible_text_characters": len(body)}, ensure_ascii=False, indent=2))
           PY
 
       - name: Save browser output for inspection
