@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- one file serves the landing and every /gotchi page, so the preview of a link describes the company and names the project's lab -->
+    <meta name="description" content="xp0 builds environments where AI agents learn to design, build and test hardware, starting with electronics." />
+    <meta property="og:title" content="xp0 · Teaching models the physical world" />
+    <meta property="og:description" content="Environments where AI agents learn to design, build and test hardware, starting with electronics. Project Gotchi is built with Daywork's automated hardware lab." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>xp0</title>
+    <script type="module" crossorigin src="/assets/main-dJLjky3n.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/Shell-gBtcU217.js">
+    <link rel="stylesheet" crossorigin href="/assets/Shell-D0h6qnCw.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-npLOg4ym.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"3bd11d1dec9545c2940422bf6d8a7184","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

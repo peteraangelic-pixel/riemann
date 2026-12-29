@@ -1,7 +1,7 @@
 [ok] 01_oembed.json (998 bajtow)
 [err] 02_syndication.err: HTTP Error 403: Forbidden
 [ok] 03_jina.md (928 bajtow)
-[ok] 03b_fxtwitter.json (6207 bajtow)
+[ok] 03b_fxtwitter.json (6227 bajtow)
 [err] 03c_vxtwitter.err: HTTP Error 403: Forbidden
 [err] 04_nitter_0_poast.err: <urlopen error [Errno -5] No address associated with hostname>
 [err] 04_nitter_1_privacydev.err: <urlopen error [Errno 111] Connection refused>
