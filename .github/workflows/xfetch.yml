@@ -36,15 +36,16 @@ jobs:
           cd x86cpu/xfetch
           python3 fetch_x.py 2>&1 | tee run1.log || true
 
-      - name: Install Chromium (Playwright)
+      - name: Install Chromium (Playwright) + ffmpeg + faster-whisper
         run: |
-          pip install playwright
-          playwright install --with-deps chromium
+          python -m pip install playwright faster-whisper
+          python -m playwright install --with-deps chromium
+          ffmpeg -version | head -1 || true
 
-      - name: Pelna strona x.com w przegladarce (scroll = komentarze)
+      - name: Runda 2 - komentarze, mirrory, wideo + klatki + transkrypcja
         run: |
           cd x86cpu/xfetch
-          python3 fetch_x.py 2>&1 | tee run2.log || true
+          python fetch2.py 2>&1 | tee run2.log || true
 
       - name: Podsumowanie do logu
         run: |
@@ -55,10 +56,13 @@ jobs:
 
       - name: Zapisz wyniki do repo (git push)
         run: |
-          cd x86cpu/xfetch/out 2>/dev/null || { echo "brak wynikow"; exit 0; }
           cd "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add x86cpu/xfetch/out
-          git commit -m "xfetch: wyniki pobierania posta X [skip ci]" || echo "nic do commita"
+          git add x86cpu/xfetch/out x86cpu/xfetch/out2
+          # surowe wideo zostaje poza gitem (artefakt binarny); klatki i tekst tak
+          git reset -q x86cpu/xfetch/out2/40_video_720p.mp4 2>/dev/null || true
+          printf 'x86cpu/xfetch/out2/40_video_720p.mp4\n' >> .gitignore
+          git add .gitignore
+          git commit -m "xfetch: wyniki pobierania posta X (komentarze, wideo-klatki, transkrypcja) [skip ci]" || echo "nic do commita"
           git push origin HEAD:arena/030d5856-riemann
