@@ -21,6 +21,9 @@ on:
         required: false
         default: "1000000"
 
+permissions:
+  contents: write
+
 jobs:
   sim:
     runs-on: ubuntu-latest
@@ -55,7 +58,7 @@ jobs:
           N="${N:-1000000}"
           python3 sim_ffi.py --backend rust --N "$N" 2>&1 | tee sim_run.log
 
-      - name: Upload results
+      - name: Upload results (artifact)
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -65,3 +68,18 @@ jobs:
             fire_research/wyniki_v2.txt
             fire_research/sim_run.log
           if-no-files-found: warn
+
+      # Wyniki wracaja tez do repo jako tekst (artefakty nie sa dostepne ze wszystkich sieci).
+      - name: Commit results back to branch
+        if: success() && github.event_name == 'push'
+        run: |
+          git config user.name "fire-sim-bot"
+          git config user.email "fire-sim-bot@users.noreply.github.com"
+          git add fire_research/wyniki_v2.txt fire_research/sim_run.log
+          if git diff --cached --quiet; then
+            echo "brak zmian w wynikach"
+          else
+            git commit -m "fire-sim: wyniki Rust (rayon) [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
