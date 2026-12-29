@@ -1,6 +1,7 @@
 [ok] 01_oembed.json (998 bajtow)
 [err] 02_syndication.err: HTTP Error 403: Forbidden
-[ok] 03_jina.md (928 bajtow)
+[err] 03_jina.err: HTTP Error 401: Unauthorized
+[err] 03_jina.err: HTTP Error 401: Unauthorized
 [ok] 03b_fxtwitter.json (6207 bajtow)
 [err] 03c_vxtwitter.err: HTTP Error 403: Forbidden
 [err] 04_nitter_0_poast.err: <urlopen error [Errno -5] No address associated with hostname>
@@ -11,14 +12,14 @@
 [err] 04_nitter_5_1d4.err: <urlopen error [Errno -5] No address associated with hostname>
 [err] 04_nitter_6_kavin.err: HTTP Error 502: Bad Gateway
 [err] 05_playwright.err: No module named 'playwright'
-[ok] 00_summary.json (1062 bajtow)
+[ok] 00_summary.json (1090 bajtow)
 
 === SUMMARY ===
 {
   "oembed_author": "Aleksei Naumov",
   "oembed_html": "<blockquote class=\"twitter-tweet\"><p lang=\"en\" dir=\"ltr\">I gave Claude Opus 5.6 and GPT-6.3 Astra a chip task like the one in OpenAI&#39;s GPT-Ada release: design a 64-bit processor from scratch. Same prompt, both at high effort.<br><br>Astra took 43 minutes and cost $8.78. Opus took all 24 hours and cost $96.67.<br><br>Here&#39;s the one I&#39;d use. <a href=\"https://t.co/ofhQXdotAv\">pic.twitter.com/ofhQXdotAv</a></p>&mdash; Aleksei Naumov (@naumov_0) <a href=\"https://x.com/naumov_0/status/2137308001497186517?ref_src=twsrc%5Etfw\">December 27, 2026</a></blockquote>\n\n",
   "syndication": "FAIL HTTP Error 403: Forbidden",
-  "jina_len": 928,
+  "jina": "FAIL HTTP Error 401: Unauthorized",
   "api_text": "I gave Claude Opus 5.6 and GPT-6.3 Astra a chip task like the one in OpenAI's GPT-Ada release: design a 64-bit processor from scratch. Same prompt, both at high effort.\n\nAstra took 43 minutes and cost $8.78. Opus took all 24 hours and cost $96.67.\n\nHere's the one I'd use.",
   "playwright": "FAIL No module named 'playwright'"
 }

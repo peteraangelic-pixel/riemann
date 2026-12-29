@@ -1,4 +1,4 @@
-START Tue Dec 29 05:11:05 UTC 2026 python=/opt/hostedtoolcache/Python/3.12.16/x64/bin/python python3=/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3 GH_TOKEN_len=377
+START Tue Dec 29 05:41:50 UTC 2026 python=/opt/hostedtoolcache/Python/3.12.16/x64/bin/python python3=/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3 GH_TOKEN_len=377
 run 52445307661: FAIL HTTPError: HTTP Error 404: Not Found
 run 52444526774: artefakt x-status-browser-output (812848 B)
    x_status_browser.html 222491
@@ -25,53 +25,53 @@ run 52445051540: artefakt x-status-browser-output (821151 B)
    x_status_browser_result.json 20073
    x_status_browser_result.txt 657
 done
-END Tue Dec 29 05:11:43 UTC 2026
+END Tue Dec 29 05:42:24 UTC 2026
 out5:
 total 44
-drwxr-xr-x 6 runner runner 4096 Dec 29 05:05 .
-drwxr-xr-x 9 runner runner 4096 Dec 29 05:05 ..
--rw-r--r-- 1 runner runner  133 Dec 29 05:05 run52444526774.err
-drwxr-xr-x 2 runner runner 4096 Dec 29 05:05 run52444526774_x-status-browser-output
--rw-r--r-- 1 runner runner  133 Dec 29 05:05 run52444730376.err
-drwxr-xr-x 2 runner runner 4096 Dec 29 05:05 run52444730376_x-status-browser-output
--rw-r--r-- 1 runner runner  133 Dec 29 05:05 run52444882972.err
-drwxr-xr-x 2 runner runner 4096 Dec 29 05:05 run52444882972_x-status-browser-output
--rw-r--r-- 1 runner runner  133 Dec 29 05:05 run52445051540.err
-drwxr-xr-x 2 runner runner 4096 Dec 29 05:05 run52445051540_x-status-browser-output
--rw-r--r-- 1 runner runner   36 Dec 29 05:11 run52445307661.err
+drwxr-xr-x  6 runner runner 4096 Dec 29 05:38 .
+drwxr-xr-x 11 runner runner 4096 Dec 29 05:38 ..
+-rw-r--r--  1 runner runner  133 Dec 29 05:38 run52444526774.err
+drwxr-xr-x  2 runner runner 4096 Dec 29 05:38 run52444526774_x-status-browser-output
+-rw-r--r--  1 runner runner  133 Dec 29 05:38 run52444730376.err
+drwxr-xr-x  2 runner runner 4096 Dec 29 05:38 run52444730376_x-status-browser-output
+-rw-r--r--  1 runner runner  133 Dec 29 05:38 run52444882972.err
+drwxr-xr-x  2 runner runner 4096 Dec 29 05:38 run52444882972_x-status-browser-output
+-rw-r--r--  1 runner runner  133 Dec 29 05:38 run52445051540.err
+drwxr-xr-x  2 runner runner 4096 Dec 29 05:38 run52445051540_x-status-browser-output
+-rw-r--r--  1 runner runner   36 Dec 29 05:41 run52445307661.err
 
 out6:
 total 532
-drwxr-xr-x 2 runner runner   4096 Dec 29 05:05 .
-drwxr-xr-x 9 runner runner   4096 Dec 29 05:05 ..
--rw-r--r-- 1 runner runner     21 Dec 29 05:11 00_summary.json
--rw-r--r-- 1 runner runner 167329 Dec 29 05:11 A1_translate_goog.html
--rw-r--r-- 1 runner runner    139 Dec 29 05:11 A2_translate_goog_replies.html.err
--rw-r--r-- 1 runner runner    111 Dec 29 05:11 A3_nitter_0_nitter.private.coffee.html.err
--rw-r--r-- 1 runner runner    132 Dec 29 05:11 A3_nitter_10_nitter.in.projectsegfau.lt.html.err
--rw-r--r-- 1 runner runner    123 Dec 29 05:11 A3_nitter_11_nitter.oisan.ca.html.err
--rw-r--r-- 1 runner runner    126 Dec 29 05:11 A3_nitter_12_nitter.haider.name.html.err
--rw-r--r-- 1 runner runner    131 Dec 29 05:11 A3_nitter_13_nitter.sergiocarlos.net.html.err
--rw-r--r-- 1 runner runner    135 Dec 29 05:11 A3_nitter_14_nitter.namazso.eu.html.err
--rw-r--r-- 1 runner runner    141 Dec 29 05:11 A3_nitter_15_nitter.hyperreal.coffee.html.err
--rw-r--r-- 1 runner runner    124 Dec 29 05:11 A3_nitter_16_nitter.baczek.me.html.err
--rw-r--r-- 1 runner runner    170 Dec 29 05:11 A3_nitter_17_nitter.lunar.icu.html.err
--rw-r--r-- 1 runner runner    103 Dec 29 05:11 A3_nitter_18_nitter.metaljoint.com.html.err
--rw-r--r-- 1 runner runner    125 Dec 29 05:11 A3_nitter_19_nitter.sneed.cafe.html.err
--rw-r--r-- 1 runner runner    128 Dec 29 05:11 A3_nitter_1_nitter.dark.engineer.html.err
--rw-r--r-- 1 runner runner    123 Dec 29 05:11 A3_nitter_20_nitter.privacydev.net.html.err
--rw-r--r-- 1 runner runner    135 Dec 29 05:11 A3_nitter_2_nitter.foobar.vip.html.err
--rw-r--r-- 1 runner runner    235 Dec 29 05:11 A3_nitter_3_nitter.mstdn.social.html.err
--rw-r--r-- 1 runner runner    100 Dec 29 05:11 A3_nitter_4_nitter.tedomum.net.html.err
--rw-r--r-- 1 runner runner    125 Dec 29 05:11 A3_nitter_5_nitter.owacon.moe.html.err
--rw-r--r-- 1 runner runner    516 Dec 29 05:05 A3_nitter_6_nitter.vxempire.xyz.html
--rw-r--r-- 1 runner runner    188 Dec 29 05:11 A3_nitter_6_nitter.vxempire.xyz.html.err
--rw-r--r-- 1 runner runner    239 Dec 29 05:11 A3_nitter_7_nitter.pussthecat.org.html.err
--rw-r--r-- 1 runner runner    125 Dec 29 05:11 A3_nitter_8_nitter.drgnz.club.html.err
--rw-r--r-- 1 runner runner    127 Dec 29 05:11 A3_nitter_9_nitter.eastyang.top.html.err
--rw-r--r-- 1 runner runner 117701 Dec 29 05:11 B1_bing_site.html
--rw-r--r-- 1 runner runner  15281 Dec 29 05:11 B2_ddg_site.html
--rw-r--r-- 1 runner runner 119866 Dec 29 05:11 B3_bing_naumov.html
--rw-r--r-- 1 runner runner     91 Dec 29 05:11 C0_rsshub.json.err
--rw-r--r-- 1 runner runner    112 Dec 29 05:11 C1_rsshub.json.err
--rw-r--r-- 1 runner runner    104 Dec 29 05:11 C2_rsshub.json.err
+drwxr-xr-x  2 runner runner   4096 Dec 29 05:38 .
+drwxr-xr-x 11 runner runner   4096 Dec 29 05:38 ..
+-rw-r--r--  1 runner runner     21 Dec 29 05:42 00_summary.json
+-rw-r--r--  1 runner runner 167285 Dec 29 05:41 A1_translate_goog.html
+-rw-r--r--  1 runner runner    139 Dec 29 05:41 A2_translate_goog_replies.html.err
+-rw-r--r--  1 runner runner    111 Dec 29 05:41 A3_nitter_0_nitter.private.coffee.html.err
+-rw-r--r--  1 runner runner    132 Dec 29 05:42 A3_nitter_10_nitter.in.projectsegfau.lt.html.err
+-rw-r--r--  1 runner runner    123 Dec 29 05:42 A3_nitter_11_nitter.oisan.ca.html.err
+-rw-r--r--  1 runner runner    126 Dec 29 05:42 A3_nitter_12_nitter.haider.name.html.err
+-rw-r--r--  1 runner runner    131 Dec 29 05:42 A3_nitter_13_nitter.sergiocarlos.net.html.err
+-rw-r--r--  1 runner runner    135 Dec 29 05:42 A3_nitter_14_nitter.namazso.eu.html.err
+-rw-r--r--  1 runner runner    141 Dec 29 05:42 A3_nitter_15_nitter.hyperreal.coffee.html.err
+-rw-r--r--  1 runner runner    124 Dec 29 05:42 A3_nitter_16_nitter.baczek.me.html.err
+-rw-r--r--  1 runner runner    170 Dec 29 05:42 A3_nitter_17_nitter.lunar.icu.html.err
+-rw-r--r--  1 runner runner    103 Dec 29 05:42 A3_nitter_18_nitter.metaljoint.com.html.err
+-rw-r--r--  1 runner runner    125 Dec 29 05:42 A3_nitter_19_nitter.sneed.cafe.html.err
+-rw-r--r--  1 runner runner    128 Dec 29 05:41 A3_nitter_1_nitter.dark.engineer.html.err
+-rw-r--r--  1 runner runner    123 Dec 29 05:42 A3_nitter_20_nitter.privacydev.net.html.err
+-rw-r--r--  1 runner runner    135 Dec 29 05:41 A3_nitter_2_nitter.foobar.vip.html.err
+-rw-r--r--  1 runner runner    235 Dec 29 05:41 A3_nitter_3_nitter.mstdn.social.html.err
+-rw-r--r--  1 runner runner    100 Dec 29 05:41 A3_nitter_4_nitter.tedomum.net.html.err
+-rw-r--r--  1 runner runner    125 Dec 29 05:41 A3_nitter_5_nitter.owacon.moe.html.err
+-rw-r--r--  1 runner runner    516 Dec 29 05:38 A3_nitter_6_nitter.vxempire.xyz.html
+-rw-r--r--  1 runner runner    104 Dec 29 05:41 A3_nitter_6_nitter.vxempire.xyz.html.err
+-rw-r--r--  1 runner runner    239 Dec 29 05:41 A3_nitter_7_nitter.pussthecat.org.html.err
+-rw-r--r--  1 runner runner    125 Dec 29 05:41 A3_nitter_8_nitter.drgnz.club.html.err
+-rw-r--r--  1 runner runner    127 Dec 29 05:41 A3_nitter_9_nitter.eastyang.top.html.err
+-rw-r--r--  1 runner runner 118057 Dec 29 05:42 B1_bing_site.html
+-rw-r--r--  1 runner runner  15299 Dec 29 05:42 B2_ddg_site.html
+-rw-r--r--  1 runner runner 119925 Dec 29 05:42 B3_bing_naumov.html
+-rw-r--r--  1 runner runner     91 Dec 29 05:42 C0_rsshub.json.err
+-rw-r--r--  1 runner runner    112 Dec 29 05:42 C1_rsshub.json.err
+-rw-r--r--  1 runner runner    104 Dec 29 05:42 C2_rsshub.json.err

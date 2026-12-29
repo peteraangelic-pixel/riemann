@@ -1,12 +1,12 @@
 [ok] https://web.archive.org/cdx/search/cdx?url=x.com/naumov_0/status/2137308001497186517*&output=json&li -> 3 B
 [ok] https://web.archive.org/cdx/search/cdx?url=twitter.com/naumov_0/status/2137308001497186517*&output=j -> 3 B
-[err] https://web.archive.org/web/2026id_/https://x.com/naumov_0/status/2137308001497186517: <urlopen error [Errno 111] Connection refused>
-[err] https://web.archive.org/web/2026id_/https://x.com/naumov_0/status/2137308001497186517/with_replies: <urlopen error [Errno 111] Connection refused>
-[err] https://web.archive.org/web/2026/https://x.com/naumov_0/status/2137308001497186517: <urlopen error [Errno 111] Connection refused>
+[err] https://web.archive.org/web/2026id_/https://x.com/naumov_0/status/2137308001497186517: HTTP Error 404: NOT FOUND
+[err] https://web.archive.org/web/2026id_/https://x.com/naumov_0/status/2137308001497186517/with_replies: HTTP Error 429: Too Many Requests
+[err] https://web.archive.org/web/2026/https://x.com/naumov_0/status/2137308001497186517: HTTP Error 429: Too Many Requests
 [err] https://web.archive.org/web/2026/https://x.com/naumov_0/status/2137308001497186517/with_replies: HTTP Error 404: NOT FOUND
-[ok] https://archive.ph/newest/https://x.com/naumov_0/status/2137308001497186517 -> 59173 B
+[ok] https://archive.ph/newest/https://x.com/naumov_0/status/2137308001497186517 -> 59172 B
 [ok] https://archive.ph/https://x.com/naumov_0/status/2137308001497186517* -> 59172 B
-[err] https://nitter.woodland.cafe/naumov_0/status/2137308001497186517: <urlopen error timed out>
+[err] https://nitter.woodland.cafe/naumov_0/status/2137308001497186517: <urlopen error [Errno 111] Connection refused>
 [err] https://nitter.bus-hit.me/naumov_0/status/2137308001497186517: <urlopen error [Errno -2] Name or service not known>
 [err] https://nitter.fdn.fr/naumov_0/status/2137308001497186517: <urlopen error [Errno -2] Name or service not known>
 [err] https://nitter.adminforge.de/naumov_0/status/2137308001497186517: HTTP Error 410: Gone
