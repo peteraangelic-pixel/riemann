@@ -199,7 +199,38 @@ nie x86 — nasz projekt x86-64 idzie dalej, ale wnioski metodologiczne są wsp�
 3. Prędkość liczymy jako cykle × MHz z finalnego layoutu — uzasadnia Fazę 3 (zamknięcie timingowe, budżet area).
 4. Cel "dobry procesor" = szybki **i** poprawny → Faza 2 (OoO) musi iść w parze z testami przerwań/pagingu, nie tylko wydajnością.
 
-## 13. Uwagi o zakresie
+## 13. Pozycjonowanie: co znaczy „lepszy niż obecny rynek”
+
+**Uczciwa odpowiedź:** procesor lepszy od Intela/AMD w segmencie desktop/server
+nie powstanie solo — nie chodzi o pomysł, tylko o skalę: ekosystem x86 (~40 lat
+oprogramowania), patenty (krzyżowe licencje Intel↔AMD), weryfikacja (tysiące
+inżynierów, miliardy dolarów), dostęp do fabu (maska 3 nm ~10–30 mln USD).
+Nawet Apple/Google budowały własne chipy zespołami 1000+ osób.
+
+**„Lepszy” ma sens w niszach, gdzie liczą się inne metryki niż surowy IPC:**
+
+| Metryka | Dlaczego tu można wygrać |
+|---|---|
+| **perf/W i perf/mm² w konkretnym zadaniu** | incumbenty optymalizują średnią, nie niszę (DSP, krypto, edge AI) |
+| **audytowalność / brak zamkniętego firmware** | Intel ME / AMD PSP są czarne skrzynki; w pełni otwarty RTL to realna przewaga (privacy, infrastruktura krytyczna) |
+| **koszt licencji i IP** | RISC-V = zero opłat patentowych; x86 wymaga licencji od Intel/AMD |
+| **edukacja i badania** | otwarty, udokumentowany projekt z emulatorem + RTL |
+| **rozszerzenia domenowe** | custom instrukcje pod własny workload |
+
+**Konkretny cel dla R64 (mierzalny, jak w benchmarku xp0):** poprawność 1215/1215
+testów hidden (bramka G2) ORAZ prędkość ≥ 3–6× referencyjnego otwartego rdzenia
+(CVA6) przy tym samym procesie i area ≤ 90% — to poziom, który osiągnął Opus
+(928 MHz, 3 IPC) i który jest realistyczny dla małego OoO 3-wide (§4).
+Przy 5 nm i ~900 MHz daje to ~2,7 mld instr./s na rdzeń.
+
+**x86 czy RISC-V:** x86-64 zostaje w projekcie jako **model edukacyjny** (emulator
++ RTL — świetny do nauki), bo implementacja x86 wymaga licencji patentowych.
+Jeśli celem byłby realny produkt „lepszy od rynku”, legalnie bezpieczna droga to
+**RISC-V** (rosnący ekosystem: Linux, LLVM, toolchainy) — wtedy ten sam szkielet
+(emulator, pipeline, cache, walidacja) przepisujemy na RV64. Decyzja do podjęcia
+przed Fazą 2.
+
+## 14. Uwagi o zakresie
 
 Pełny x86-64 to nie „jeden plik". Intel SDM Vol. 1–4 to ~3000 stron.
 Ten dokument + emulator + RTL to **Faza 1** — działający fundament,

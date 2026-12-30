@@ -1,0 +1,28 @@
+name: x86cpu-test
+
+# CI dla projektu procesora: przy pushu zmian w x86cpu/emu uruchamia testy emulatora.
+on:
+  push:
+    branches:
+      - arena/030d5856-riemann
+    paths:
+      - x86cpu/emu/**
+      - .github/workflows/x86cpu-test.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  emu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testy emulatora R64
+        run: python3 x86cpu/emu/test_emu.py
+      - name: Smoke test CLI
+        run: python3 x86cpu/emu/r64emu.py --test
